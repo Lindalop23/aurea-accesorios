@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aureaaccesorios.com/schemas/catalogo.schema.json",
+  "title": "Catálogo Áurea Accesorios (~300 piezas)",
+  "description": "Esquema estándar de carga CSV/JSON para el catálogo agrupado por categoría y precio, con archivos locales en assets/images/catalogo/.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["categoria", "precio", "referencia", "archivo"],
+    "additionalProperties": false,
+    "properties": {
+      "categoria": {
+        "type": "string",
+        "enum": [
+          "Anillos",
+          "Brazaletes",
+          "Cadenas",
+          "Juegos",
+          "Lentes",
+          "Monederos",
+          "Pulseras",
+          "Relojes",
+          "Vintage",
+          "Zarcillos"
+        ],
+        "description": "Una de las 10 categorías activas del catálogo."
+      },
+      "precio": {
+        "type": ["string", "number"],
+        "description": "Precio en USD (acepta punto o coma decimal, ej: \"8,5\", 8.5, \"12\", o \"\" si es a consultar)."
+      },
+      "referencia": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Referencia limpia dentro del grupo categoría + precio (ej: \"Ref. 1\", \"Ref. 2\", \"Ref. 3\"). No usar códigos técnicos PROD...."
+      },
+      "archivo": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*\\.(jpg|jpeg|png|webp)$",
+        "description": "Nombre exacto del archivo de imagen dentro de assets/images/catalogo/ (sin ruta ni espacios, en minúsculas)."
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*-[0-9]+$",
+        "description": "Código interno opcional (si se omite, se deriva del nombre del archivo sin extensión)."
+      },
+      "nombre": {
+        "type": "string",
+        "description": "Nombre comercial opcional. Si queda vacío, se muestra únicamente la categoría limpia."
+      },
+      "coleccion": {
+        "type": "string",
+        "enum": ["", "amor-y-amistad", "diciembre", "dia-de-las-madres"],
+        "description": "Etiqueta opcional de edición especial."
+      },
+      "codigo_lote": {
+        "type": "string",
+        "description": "Código interno opcional de control de lote/precio (nunca visible como título al cliente; solo incluido en el resumen del pedido por WhatsApp si existe)."
+      }
+    }
+  }
+}

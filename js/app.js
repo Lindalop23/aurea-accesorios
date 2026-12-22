@@ -65,7 +65,14 @@ const AppState = {
 // ==========================================
 // 3. INICIALIZACIÓN DE LA APP
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (typeof CATALOGO_CONFIG !== 'undefined' && CATALOGO_CONFIG.externalSourceUrl) {
+    try {
+      await cargarCatalogoExterno(CATALOGO_CONFIG.externalSourceUrl);
+    } catch (error) {
+      console.warn('No se pudo cargar catálogo externo, usando inventario local:', error);
+    }
+  }
   initLocalStorageCart();
   fetchEuroBcvRate();
   renderCategoriesGrid();
@@ -121,6 +128,9 @@ function getProductDisplayName(product) {
 }
 
 function getProductVariantLabel(product) {
+  if (product.referencia && product.referencia.trim() !== '') {
+    return product.referencia.trim();
+  }
   if (product.variante && product.variante.trim() !== '') {
     return product.variante.trim();
   }
@@ -131,6 +141,19 @@ function getProductVariantLabel(product) {
     }
   }
   return '';
+}
+
+function getProductImageSrc(product) {
+  const baseDir = (typeof CATALOGO_CONFIG !== 'undefined' && CATALOGO_CONFIG.imagesDir)
+    ? CATALOGO_CONFIG.imagesDir
+    : './assets/images/catalogo/';
+  if (product.imagen && product.imagen.trim() !== '') {
+    return product.imagen;
+  }
+  if (product.archivo && product.archivo.trim() !== '') {
+    return `${baseDir}${product.archivo.trim()}`;
+  }
+  return `${baseDir}${product.id}.jpg`;
 }
 
 function getProductFallbackImage(categoria) {
@@ -154,14 +177,14 @@ function addToCart(productId, quantity = 1) {
   if (existingItemIndex > -1) {
     AppState.cart[existingItemIndex].quantity += quantity;
   } else {
-    const itemImg = (product.imagen && product.imagen.trim() !== '') 
-      ? product.imagen 
-      : `./assets/images/catalogo/${product.id}.jpg`;
+    const itemImg = getProductImageSrc(product);
 
     AppState.cart.push({
       id: product.id,
       nombre: displayName,
-      variante: variantLabel,
+      referencia: variantLabel,
+      archivo: product.archivo || `${product.id}.jpg`,
+      codigo_lote: String(product.codigo_lote || '').trim(),
       precio: numericPrice,
       precioOriginal: product.precio,
       categoria: product.categoria,
@@ -376,10 +399,13 @@ function finalizeOrderToWhatsApp() {
   AppState.cart.forEach((item, index) => {
     const variantLabel = getProductVariantLabel(item);
     const itemLabel = variantLabel ? `${item.nombre} (${variantLabel})` : item.nombre;
+    const catalogItem = productos.find(p => p.id === item.id);
+    const codigoLote = String(item.codigo_lote || (catalogItem && catalogItem.codigo_lote) || '').trim();
+    const loteSuffix = codigoLote ? ` | Lote: ${codigoLote}` : '';
     const unitPriceStr = item.precio > 0
       ? `$${item.precio.toFixed(2)}`
       : 'Por cotizar';
-    message += `${index + 1}. *${itemLabel}* | Cantidad: ${item.quantity} | Precio unitario: ${unitPriceStr}\n`;
+    message += `${index + 1}. *${itemLabel}* | Cantidad: ${item.quantity} | Precio unitario: ${unitPriceStr}${loteSuffix}\n`;
   });
 
   const totalUSD = getCartTotal();
@@ -570,10 +596,11 @@ function renderProductsCatalog() {
       const q = AppState.searchQuery.toLowerCase();
       const matchName = product.nombre && product.nombre.toLowerCase().includes(q);
       const matchVariant = getProductVariantLabel(product).toLowerCase().includes(q);
+      const matchPrice = formatearPrecio(product.precio).toLowerCase().includes(q) || String(product.precio || '').toLowerCase().includes(q);
       const matchId = product.id && product.id.toLowerCase().includes(q);
       const matchCat = product.categoria && product.categoria.toLowerCase().includes(q);
       const matchCol = product.coleccion && product.coleccion.toLowerCase().includes(q);
-      if (!matchName && !matchVariant && !matchId && !matchCat && !matchCol) return false;
+      if (!matchName && !matchVariant && !matchPrice && !matchId && !matchCat && !matchCol) return false;
     }
 
     return true;
@@ -663,84 +690,137 @@ function renderProductsCatalog() {
     return;
   }
 
-  let html = '';
-  filtered.forEach(p => {
-    const displayName = getProductDisplayName(p);
-    const variantLabel = getProductVariantLabel(p);
-    const fallbackImg = getProductFallbackImage(p.categoria);
-    const formattedPrice = formatearPrecio(p.precio);
+  if (AppState.sortBy === 'price-asc' || AppState.sortBy === 'price-desc') {
+    // Vista plana ordenada globalmente por precio
+    let html = '';
+    filtered.forEach(p => {
+      html += renderProductCardHTML(p, getProductVariantLabel(p));
+    });
+    container.innerHTML = html;
+    return;
+  }
 
-    const imageSrc = (p.imagen && p.imagen.trim() !== '') ? p.imagen : `./assets/images/catalogo/${p.id}.jpg`;
+  // Vista agrupada por Categoría (A-Z) y separada por Precio (ideal para ~300 piezas)
+  const grupos = agruparCatalogoPorCategoriaYPrecio(filtered);
+  let html = '';
+
+  grupos.forEach(catGroup => {
+    const showCategoryTitle = AppState.activeCategory === 'all' && grupos.length > 1;
+    const catCountLabel = catGroup.total === 1 ? '1 pieza' : `${catGroup.total} piezas`;
 
     html += `
-      <div class="group bg-white rounded-2xl overflow-hidden border border-crema-claro shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col justify-between">
-        
-        <!-- Contenedor Imagen con Fallback Inteligente -->
-        <div class="relative overflow-hidden bg-gris aspect-square">
-          <img 
-            src="${imageSrc}" 
-            alt="${displayName}${variantLabel ? ` - ${variantLabel}` : ''}" 
-            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            onerror="this.onerror=null; this.src='${fallbackImg}'"
-          />
-          
-          <!-- Badge de Colección (sin códigos técnicos visibles) -->
-          ${p.coleccion ? `
-            <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-              <span class="bg-[#ab8b6e] text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">
-                ${p.coleccion}
-              </span>
-            </div>
-          ` : ''}
-
-          <!-- Botón flotante consulta rápida WhatsApp -->
-          <button 
-            onclick="quickWhatsAppInquiry('${p.id}')" 
-            title="Consultar pieza por WhatsApp"
-            class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm text-green-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow hover:scale-110"
-          >
-            <i class="fab fa-whatsapp text-lg"></i>
-          </button>
-        </div>
-
-        <!-- Información de la Pieza -->
-        <div class="p-4 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="font-serif-luxury text-lg font-bold text-negro group-hover:text-crema-oscuro transition-colors line-clamp-1">
-              ${displayName}
+      <div class="col-span-full space-y-6 ${showCategoryTitle ? 'pt-2 pb-6 border-b border-crema-claro/80 last:border-b-0' : ''}">
+        ${showCategoryTitle ? `
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-negro tracking-tight">
+              ${catGroup.categoria}
             </h3>
-            ${variantLabel ? `
-              <p class="text-[11px] uppercase tracking-wider text-crema-oscuro font-medium mt-0.5">
-                ${variantLabel}
-              </p>
-            ` : ''}
+            <span class="text-xs font-semibold uppercase tracking-widest text-crema-oscuro whitespace-nowrap">
+              ${catCountLabel}
+            </span>
           </div>
+        ` : ''}
 
-          <!-- Precio y Botón Añadir -->
-          <div class="mt-4 pt-3 border-t border-crema-claro/60 flex items-center justify-between">
-            <div>
-              <span class="text-[10px] text-negro/50 uppercase tracking-widest block font-medium">Precio</span>
-              <span class="text-lg font-bold text-negro">${formattedPrice}</span>
+        ${catGroup.gruposPrecio.map(priceGroup => {
+          const groupCountLabel = priceGroup.items.length === 1 ? '1 pieza' : `${priceGroup.items.length} piezas`;
+          return `
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 bg-[#161514] text-crema-claro text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm whitespace-nowrap">
+                  <span>${priceGroup.precioLabel}</span>
+                </span>
+                <span class="text-xs text-negro/60 font-medium whitespace-nowrap">${groupCountLabel}</span>
+                <div class="flex-1 h-px bg-crema-claro"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                ${priceGroup.items.map(({ product, displayRef }) => renderProductCardHTML(product, displayRef)).join('')}
+              </div>
             </div>
-            
-            <button 
-              onclick="addToCart('${p.id}')"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-negro hover:bg-crema-oscuro text-white text-xs font-semibold rounded-xl shadow transition duration-200 active:scale-95"
-              aria-label="Añadir al carrito"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-              </svg>
-              <span>Añadir</span>
-            </button>
-          </div>
-        </div>
-
+          `;
+        }).join('')}
       </div>
     `;
   });
 
   container.innerHTML = html;
+}
+
+function renderProductCardHTML(p, displayRef) {
+  const displayName = getProductDisplayName(p);
+  const variantLabel = displayRef || getProductVariantLabel(p);
+  const fallbackImg = getProductFallbackImage(p.categoria);
+  const formattedPrice = formatearPrecio(p.precio);
+  const imageSrc = getProductImageSrc(p);
+
+  return `
+    <div class="group bg-white rounded-2xl overflow-hidden border border-crema-claro shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col justify-between">
+      
+      <!-- Contenedor Imagen con Lazy Loading y Fallback Inteligente -->
+      <div class="relative overflow-hidden bg-gris aspect-square">
+        <img 
+          src="${imageSrc}" 
+          alt="${displayName}${variantLabel ? ` - ${variantLabel}` : ''}" 
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          onerror="this.onerror=null; this.src='${fallbackImg}'"
+        />
+        
+        <!-- Badge de Colección (sin códigos técnicos visibles) -->
+        ${p.coleccion ? `
+          <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+            <span class="bg-[#ab8b6e] text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">
+              ${p.coleccion}
+            </span>
+          </div>
+        ` : ''}
+
+        <!-- Botón flotante consulta rápida WhatsApp -->
+        <button 
+          onclick="quickWhatsAppInquiry('${p.id}')" 
+          title="Consultar pieza por WhatsApp"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm text-green-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow hover:scale-110"
+        >
+          <i class="fab fa-whatsapp text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Información de la Pieza -->
+      <div class="p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif-luxury text-lg font-bold text-negro group-hover:text-crema-oscuro transition-colors line-clamp-1">
+            ${displayName}
+          </h3>
+          ${variantLabel ? `
+            <p class="text-[11px] uppercase tracking-wider text-crema-oscuro font-medium mt-0.5">
+              ${variantLabel}
+            </p>
+          ` : ''}
+        </div>
+
+        <!-- Precio y Botón Añadir -->
+        <div class="mt-4 pt-3 border-t border-crema-claro/60 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] text-negro/50 uppercase tracking-widest block font-medium">Precio</span>
+            <span class="text-lg font-bold text-negro">${formattedPrice}</span>
+          </div>
+          
+          <button 
+            onclick="addToCart('${p.id}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-negro hover:bg-crema-oscuro text-white text-xs font-semibold rounded-xl shadow transition duration-200 active:scale-95"
+            aria-label="Añadir al carrito"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Añadir</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  `;
 }
 
 // ==========================================
