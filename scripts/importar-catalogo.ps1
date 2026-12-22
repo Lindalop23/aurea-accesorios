@@ -49,8 +49,6 @@ function Normalize-CategoryName([string]$rawCat) {
     '^lente'      { return "Lentes" }
     '^pulsera'    { return "Pulseras" }
     '^zarcillo'   { return "Zarcillos" }
-    '^juego'      { return "Juegos" }
-    '^vintage'    { return "Vintage" }
     default       { return $rawCat.Trim() }
   }
 }
@@ -59,7 +57,7 @@ function Parse-Subfolder([string]$catName, [string]$folderName) {
   $trimmed = $folderName.Trim()
   # Si el nombre contiene un precio numérico al final o es solo un número (ej: 3.5, Anillos3.5, Moenederos25, Cadenas8.5)
   $priceMatch = [regex]::Match($trimmed, '(\d+(?:[.,]\d+)?)\s*$')
-  if ($priceMatch.Success -and ($trimmed -match '^\d+(?:[.,]\d+)?$' -or $trimmed -match '^(?i)(anillos?|brazaletes?|cadenas?|lentes?|mo?e?nederos?|pulseras?|reloj(?:es)?|zarcillos?|juegos?|vintage)\s*\d+(?:[.,]\d+)?$')) {
+  if ($priceMatch.Success -and ($trimmed -match '^\d+(?:[.,]\d+)?$' -or $trimmed -match '^(?i)(anillos?|brazaletes?|cadenas?|lentes?|mo?e?nederos?|pulseras?|reloj(?:es)?|zarcillos?)\s*\d+(?:[.,]\d+)?$')) {
     return [PSCustomObject]@{
       precio   = $priceMatch.Groups[1].Value.Replace('.', ',')
       subgrupo = ""
@@ -104,8 +102,12 @@ $emptyFolders = @()
 
 $catDirs = Get-ChildItem -Directory -Path $InputDir | Sort-Object Name
 foreach ($catDir in $catDirs) {
+  if ($catDir.Name -match '(?i)^(vintage|juegos?)$') {
+    Write-Host "[OMITIDA] Categoría eliminada detectada en entrada: $($catDir.Name)" -ForegroundColor Yellow
+    continue
+  }
   $categoria = Normalize-CategoryName $catDir.Name
-  $subDirs = Get-ChildItem -Directory -Path $catDir.FullName | Sort-Object Name
+  $subDirs = Get-ChildItem -Directory -Path $catDir.FullName | Where-Object { $_.Name -notmatch '(?i)^(vintage|juegos?)$' } | Sort-Object Name
 
   # Caso 1: archivos directamente en la carpeta de la categoría (sin subcarpeta)
   $directFiles = Get-ChildItem -File -Path $catDir.FullName | Where-Object { $imageExtensions -contains $_.Extension.ToLowerInvariant() } | Sort-Object Name

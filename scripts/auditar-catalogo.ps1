@@ -23,9 +23,10 @@ param(
 $ErrorActionPreference = "Stop"
 
 $validCategories = @(
-  "Anillos", "Brazaletes", "Cadenas", "Juegos", "Lentes",
-  "Monederos", "Pulseras", "Relojes", "Vintage", "Zarcillos"
+  "Anillos", "Brazaletes", "Cadenas", "Lentes",
+  "Monederos", "Pulseras", "Relojes", "Zarcillos"
 )
+$deprecatedCategoriesPattern = '(?i)^(vintage|juegos?)$'
 $imageExtensions = @(".jpg", ".jpeg", ".png", ".webp")
 
 function Normalize-PriceKey([string]$raw) {
@@ -252,6 +253,7 @@ Write-Host ""
 
 # 6. Validaciones de nomenclatura y datos
 $invalidCats = @($items | Where-Object { $validCategories -notcontains $_.categoria })
+$deprecatedInputDirs = @($inputSubfolders | Where-Object { $_.Name -match $deprecatedCategoriesPattern })
 $emptyPrices = @($items | Where-Object { (Normalize-PriceKey $_.precio) -eq "0.00" -and [string]::IsNullOrWhiteSpace($_.subgrupo) })
 $invalidPrices = @($items | Where-Object { (Normalize-PriceKey $_.precio).StartsWith("INVALID:") })
 $prodTraces = @($items | Where-Object { $_.id -cmatch '^PROD' -or $_.nombre -cmatch '^PROD' -or $_.referencia -cmatch '^PROD' -or $_.archivo -match '(?i)^prod' })
@@ -259,6 +261,8 @@ $prodTraces = @($items | Where-Object { $_.id -cmatch '^PROD' -or $_.nombre -cma
 Write-Host "5) VALIDACIONES ADICIONALES" -ForegroundColor White
 Write-Host "   Categorías inválidas  : $($invalidCats.Count)"
 foreach ($x in $invalidCats) { Write-Host "     - $($x.archivo): '$($x.categoria)'" -ForegroundColor Red; $hasErrors = $true }
+Write-Host "   Carpetas eliminadas en entrada (Vintage/Juegos): $($deprecatedInputDirs.Count)"
+foreach ($d in $deprecatedInputDirs) { Write-Host "     - $($d.FullName)" -ForegroundColor Red; $hasErrors = $true }
 Write-Host "   Precios inválidos     : $($invalidPrices.Count)"
 foreach ($x in $invalidPrices) { Write-Host "     - $($x.archivo): '$($x.precio)'" -ForegroundColor Red; $hasErrors = $true }
 Write-Host "   Sin precio (Consultar): $($emptyPrices.Count)"

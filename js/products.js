@@ -70,20 +70,12 @@ const CATEGORIAS_METADATA = {
     descripcion: "Mirada audaz con protección y acabados refinados",
     imagenFallback: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop"
   },
-  "Juegos": {
-    descripcion: "Sets coordinados para celebraciones memorables",
-    imagenFallback: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop"
-  },
   "Cadenas": {
     descripcion: "Eslabones de brillo infinito y sofisticación",
     imagenFallback: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop"
   },
   "Relojes": {
     descripcion: "Precisión y porte que marcan tus mejores momentos",
-    imagenFallback: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop"
-  },
-  "Vintage": {
-    descripcion: "Piezas con alma clásica que trascienden el tiempo",
     imagenFallback: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop"
   },
   "Monederos": {

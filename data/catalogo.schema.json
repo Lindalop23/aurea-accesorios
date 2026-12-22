@@ -15,15 +15,13 @@
           "Anillos",
           "Brazaletes",
           "Cadenas",
-          "Juegos",
           "Lentes",
           "Monederos",
           "Pulseras",
           "Relojes",
-          "Vintage",
           "Zarcillos"
         ],
-        "description": "Una de las 10 categorías activas del catálogo."
+        "description": "Una de las 8 categorías activas del catálogo."
       },
       "precio": {
         "type": ["string", "number"],
