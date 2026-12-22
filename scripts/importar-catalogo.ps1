@@ -110,7 +110,7 @@ foreach ($catDir in $catDirs) {
   $subDirs = Get-ChildItem -Directory -Path $catDir.FullName | Where-Object { $_.Name -notmatch '(?i)^(vintage|juegos?)$' } | Sort-Object Name
 
   # Caso 1: archivos directamente en la carpeta de la categoría (sin subcarpeta)
-  $directFiles = Get-ChildItem -File -Path $catDir.FullName | Where-Object { $imageExtensions -contains $_.Extension.ToLowerInvariant() } | Sort-Object Name
+  $directFiles = Get-ChildItem -File -Path $catDir.FullName | Where-Object { $imageExtensions -contains $_.Extension.ToLowerInvariant() } | Sort-Object { [regex]::Replace($_.Name, '\d+', { $args[0].Value.PadLeft(10, '0') }) }
   if ($subDirs.Count -eq 0 -and $directFiles.Count -eq 0) {
     $emptyFolders += $catDir.Name
   }
@@ -120,7 +120,7 @@ foreach ($catDir in $catDirs) {
     $groups += [PSCustomObject]@{ label = $catDir.Name; precio = ""; subgrupo = ""; files = $directFiles }
   }
   foreach ($sd in $subDirs) {
-    $files = Get-ChildItem -File -Path $sd.FullName | Where-Object { $imageExtensions -contains $_.Extension.ToLowerInvariant() } | Sort-Object Name
+    $files = Get-ChildItem -File -Path $sd.FullName | Where-Object { $imageExtensions -contains $_.Extension.ToLowerInvariant() } | Sort-Object { [regex]::Replace($_.Name, '\d+', { $args[0].Value.PadLeft(10, '0') }) }
     if ($files.Count -eq 0) {
       $emptyFolders += "$($catDir.Name)\$($sd.Name)"
       continue
