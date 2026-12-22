@@ -287,8 +287,8 @@
           </p>
         </div>
 
-        <!-- Cuadrícula Dinámica de Categorías (14 Categorías Solicitadas) -->
-        <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-4">
+        <!-- Cuadrícula Dinámica de Categorías (10 Categorías) -->
+        <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4">
           <!-- Renderizado dinámico vía app.js -->
         </div>
 
@@ -568,44 +568,42 @@
           </h2>
           <div class="w-16 h-0.5 bg-crema-oscuro mx-auto my-4"></div>
           <p class="text-sm sm:text-base text-negro/70 leading-relaxed">
-            Inicia tu propio negocio con nuestras piezas exclusivas. Conoce nuestras Box Mayoristas y multiplica tu inversión con joyería de alta rotación y rentabilidad.
+            Inicia o impulsa tu negocio con nuestras piezas exclusivas. Conoce nuestra Box Mayorista y multiplica tu inversión con joyería de alta rotación y rentabilidad.
           </p>
         </div>
 
-        <!-- Tarjetas de Precios (Pricing Boxes) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 items-stretch">
-          
-          <!-- Tarjeta 1: Box Emprendedora -->
-          <div class="bg-white rounded-3xl p-8 border border-crema-claro shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+        <!-- Tarjeta Única: Box Mayorista -->
+        <div class="max-w-lg mx-auto">
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-crema-oscuro shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex flex-col justify-between">
             <div>
-              <h3 class="font-serif-luxury text-2xl font-bold text-negro">
-                Box Emprendedora
+              <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-negro">
+                Box Mayorista
               </h3>
-              <p class="text-xs text-negro/60 mt-1">
-                La opción ideal para comenzar a vender con baja inversión.
+              <p class="text-xs sm:text-sm text-negro/60 mt-1">
+                Opción única para emprender o abastecer tu negocio con piezas de alta rotación.
               </p>
 
               <!-- Precio -->
               <div class="my-6 pb-6 border-b border-crema-claro">
-                <span class="font-serif-luxury text-3xl sm:text-4xl font-bold text-negro">[Precio Aquí]</span>
+                <span class="font-serif-luxury text-3xl sm:text-4xl font-bold text-negro">[Precio Mayorista Aquí]</span>
               </div>
 
               <!-- Beneficios -->
-              <ul class="space-y-3.5 text-xs text-negro/80 mb-8">
+              <ul class="space-y-3.5 text-xs sm:text-sm text-negro/80 mb-8">
                 <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check text-crema-oscuro mt-0.5 text-xs"></i>
-                  <span>Inversión mínima accesible con alto retorno.</span>
+                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
+                  <span>Inversión accesible con excelente margen de ganancia (hasta 100%).</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check text-crema-oscuro mt-0.5 text-xs"></i>
-                  <span>Selección específica de piezas de alta rotación.</span>
+                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
+                  <span>Selección curada de piezas de alta rotación.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check text-crema-oscuro mt-0.5 text-xs"></i>
+                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
                   <span>Empaques individuales listos para entrega inmediata.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check text-crema-oscuro mt-0.5 text-xs"></i>
+                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
                   <span>Asesoría inicial en precios de venta recomendados.</span>
                 </li>
               </ul>
@@ -613,71 +611,16 @@
 
             <!-- Botón WhatsApp -->
             <a 
-              href="https://wa.me/584220213291?text=%C2%A1Hola%2C%20%C3%81urea%20accesorios!%20%E2%9C%A8%20Me%20interesa%20emprender%20con%20ustedes%20y%20quisiera%20informaci%C3%B3n%20para%20solicitar%20la%20Box%20Emprendedora." 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gris hover:bg-crema-claro text-negro font-bold text-xs uppercase tracking-widest border border-crema-oscuro/40 transition-all duration-300 shadow-sm"
-            >
-              <i class="fab fa-whatsapp text-sm text-crema-oscuro"></i>
-              <span>Solicitar</span>
-            </a>
-          </div>
-
-          <!-- Tarjeta 2: Box Mayorista (Destacada) -->
-          <div class="bg-white rounded-3xl p-8 border-2 border-crema-oscuro shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex flex-col justify-between relative transform md:-translate-y-2">
-            <!-- Badge Destacado -->
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
-              <span class="bg-[#ab8b6e] text-white text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
-                Más Vendida • Destacada
-              </span>
-            </div>
-
-            <div>
-              <h3 class="font-serif-luxury text-2xl font-bold text-negro mt-2">
-                Box Mayorista
-              </h3>
-              <p class="text-xs text-negro/60 mt-1">
-                Para negocios en crecimiento que buscan máxima rotación.
-              </p>
-
-              <!-- Precio -->
-              <div class="my-6 pb-6 border-b border-crema-claro">
-                <span class="font-serif-luxury text-3xl sm:text-4xl font-bold text-negro">[Precio Aquí]</span>
-              </div>
-
-              <!-- Beneficios -->
-              <ul class="space-y-3.5 text-xs text-negro/80 mb-8">
-                <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
-                  <span>Mayor margen de ganancia en cada pieza (hasta 100%).</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
-                  <span>Inversión mínima accesible con alto retorno.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
-                  <span>Empaques individuales listos para entrega inmediata.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i class="fas fa-check-circle text-crema-oscuro mt-0.5 text-xs"></i>
-                  <span>Asesoría inicial en precios de venta recomendados.</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Botón WhatsApp Destacado -->
-            <a 
-              href="https://wa.me/584220213291?text=%C2%A1Hola%2C%20%C3%81urea%20accesorios!%20%E2%9C%A8%20Tengo%20un%20negocio%20y%20quisiera%20informaci%C3%B3n%20para%20adquirir%20la%20Box%20Mayorista." 
+              id="wholesale-box-whatsapp-btn"
+              href="https://wa.me/584220213291?text=%C2%A1Hola%2C%20%C3%81urea%20accesorios!%20%E2%9C%A8%20Me%20interesa%20emprender%20con%20ustedes%20y%20quisiera%20informaci%C3%B3n%20para%20adquirir%20la%20Box%20Mayorista." 
               target="_blank" 
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-negro hover:bg-crema-oscuro text-white font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-md"
             >
               <i class="fab fa-whatsapp text-sm text-crema"></i>
-              <span>Solicitar</span>
+              <span>Solicitar Box Mayorista</span>
             </a>
           </div>
-
         </div>
 
       </div>
@@ -998,8 +941,8 @@
   <!-- ========================================== -->
   <!-- SCRIPTS DE LA APLICACIÓN                   -->
   <!-- ========================================== -->
-  <script src="js/products.js?v=2.1"></script>
-  <script src="js/app.js?v=2.1"></script>
+  <script src="js/products.js?v=2.2"></script>
+  <script src="js/app.js?v=2.2"></script>
 
 </body>
 </html>

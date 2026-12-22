@@ -5,7 +5,7 @@
  * 
  * 📌 GUÍA PRÁCTICA: CÓMO ESCALAR TU CATÁLOGO A 200+ PRODUCTOS ÚNICOS:
  * 
- * Actualmente dispones de los códigos maestros base (ej: PRODZ01, PRODA06, PRODCH07, etc.).
+ * Actualmente dispones de los códigos maestros base (ej: PRODZ01, PRODA06, PRODCad11, etc.).
  * Para agregar todas las variaciones físicas reales de tu inventario:
  * 
  * 1. Simplemente COPIA y DUPLICA la fila del producto base que corresponda.
@@ -19,7 +19,7 @@
  *    - id: Código único identificador (debe coincidir con el nombre de tu foto .jpg)
  *    - nombre: Nombre de la joya (ej: "Zarcillos Flor de Loto Oro" o deja "[NOMBRE AQUÍ]")
  *    - precio: Precio de venta en dólares (ej: "7", "3,5", "8,5", o "" si es a cotizar)
- *    - categoria: Categoría a la que pertenece (Zarcillos, Anillos, Collares Chicle, etc.)
+ *    - categoria: Categoría a la que pertenece (Zarcillos, Anillos, Pulseras, etc.)
  *    - coleccion: Opcional (ej: "Día de la Madre", "Amor y Amistad", "Diciembre", o "")
  *    - imagen: Ruta exacta a la foto: "./assets/images/catalogo/TU_ID.jpg"
  * 
@@ -48,10 +48,6 @@ const productos = [
   { id: "PRODCad11", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Cadenas", coleccion: "", imagen: "./assets/images/catalogo/PRODCad11.jpg" },
   { id: "PRODCad12", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Cadenas", coleccion: "", imagen: "./assets/images/catalogo/PRODCad12.jpg" },
 
-  // --- COLLARES CHICLE ---
-  { id: "PRODCH07", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Collares Chicle", coleccion: "", imagen: "./assets/images/catalogo/PRODCH07.jpg" },
-  { id: "PRODCH08", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Collares Chicle", coleccion: "", imagen: "./assets/images/catalogo/PRODCH08.jpg" },
-
   // --- JUEGOS ---
   { id: "PRODJueg09", nombre: "[NOMBRE AQUÍ]", precio: "12", categoria: "Juegos", coleccion: "", imagen: "./assets/images/catalogo/PRODJueg09.jpg" },
 
@@ -61,17 +57,6 @@ const productos = [
 
   // --- MONEDEROS ---
   { id: "PRODMon17", nombre: "[NOMBRE AQUÍ]", precio: "", categoria: "Monederos", coleccion: "", imagen: "./assets/images/catalogo/PRODMon17.jpg" },
-
-  // --- PAÑOLETAS ---
-  { id: "PRODPa06", nombre: "[NOMBRE AQUÍ]", precio: "6", categoria: "Pañoletas", coleccion: "", imagen: "./assets/images/catalogo/PRODPa06.jpg" },
-  { id: "PRODPa07", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Pañoletas", coleccion: "", imagen: "./assets/images/catalogo/PRODPa07.jpg" },
-
-  // --- PEINETAS ---
-  { id: "PRODPe15", nombre: "[NOMBRE AQUÍ]", precio: "4,5", categoria: "Peinetas", coleccion: "", imagen: "./assets/images/catalogo/PRODPe15.jpg" },
-
-  // --- PINZAS ---
-  { id: "PRODPinz18", nombre: "[NOMBRE AQUÍ]", precio: "1", categoria: "Pinzas", coleccion: "", imagen: "./assets/images/catalogo/PRODPinz18.jpg" },
-  { id: "PRODPinz19", nombre: "[NOMBRE AQUÍ]", precio: "1", categoria: "Pinzas", coleccion: "", imagen: "./assets/images/catalogo/PRODPinz19.jpg" },
 
   // --- PULSERAS ---
   { id: "PRODPul07", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/PRODPul07.jpg" },
@@ -102,17 +87,9 @@ const CATEGORIAS_METADATA = {
     descripcion: "Sellos de elegancia, pureza y armonía",
     imagenFallback: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop"
   },
-  "Pañoletas": {
-    descripcion: "Sedas y texturas de alta distinción",
-    imagenFallback: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=80&w=800&auto=format&fit=crop"
-  },
   "Pulseras": {
     descripcion: "Detalles que armonizan tu energía diaria",
     imagenFallback: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=800&auto=format&fit=crop"
-  },
-  "Collares Chicle": {
-    descripcion: "Tendencia de volumen radiante y moderno",
-    imagenFallback: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=800&auto=format&fit=crop"
   },
   "Brazaletes": {
     descripcion: "Presencia distinguida y resplandor en cada muñeca",
@@ -134,10 +111,6 @@ const CATEGORIAS_METADATA = {
     descripcion: "Precisión y porte que marcan tus mejores momentos",
     imagenFallback: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop"
   },
-  "Peinetas": {
-    descripcion: "Adornos sublimes para peinados inolvidables",
-    imagenFallback: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop"
-  },
   "Vintage": {
     descripcion: "Piezas con alma clásica que trascienden el tiempo",
     imagenFallback: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop"
@@ -145,10 +118,6 @@ const CATEGORIAS_METADATA = {
   "Monederos": {
     descripcion: "Practicidad y lujo para llevar contigo",
     imagenFallback: "https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=800&auto=format&fit=crop"
-  },
-  "Pinzas": {
-    descripcion: "Sujeción impecable con toques de brillo",
-    imagenFallback: "https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?q=80&w=800&auto=format&fit=crop"
   }
 };
 

@@ -16,7 +16,8 @@ const CONFIG = {
   SHIPPING_ORIGIN: 'Mérida, Venezuela',
   CURRENCY_SYMBOL: '$',
   STORAGE_CART_KEY: 'aurea_cart_v2',
-  DEFAULT_WHATSAPP_MSG: '¡Hola, Áurea accesorios! ✨ Estuve viendo su página web y me gustaría recibir asesoría sobre sus piezas.'
+  DEFAULT_WHATSAPP_MSG: '¡Hola, Áurea accesorios! ✨ Estuve viendo su página web y me gustaría recibir asesoría sobre sus piezas.',
+  WHOLESALE_WHATSAPP_MSG: '¡Hola, Áurea accesorios! ✨ Me interesa emprender con ustedes y quisiera información para adquirir la Box Mayorista.'
 };
 
 // ==========================================
@@ -74,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupEventListeners();
   updateCartCounters();
   setupFloatingWhatsApp();
+  setupWholesaleWhatsApp();
   setupSmoothScroll();
 });
 
@@ -84,7 +86,18 @@ function initLocalStorageCart() {
   try {
     const saved = localStorage.getItem(CONFIG.STORAGE_CART_KEY);
     if (saved) {
-      AppState.cart = JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        const validIds = new Set(productos.map(p => p.id));
+        const cleanedCart = parsed.filter(item => item && validIds.has(item.id));
+        AppState.cart = cleanedCart;
+        if (cleanedCart.length !== parsed.length) {
+          saveCartToStorage();
+        }
+      } else {
+        AppState.cart = [];
+        saveCartToStorage();
+      }
     }
   } catch (error) {
     console.error('Error al cargar carrito de LocalStorage:', error);
@@ -861,6 +874,14 @@ function setupFloatingWhatsApp() {
     e.preventDefault();
     window.open(url, '_blank');
   });
+}
+
+function setupWholesaleWhatsApp() {
+  const btn = document.getElementById('wholesale-box-whatsapp-btn');
+  if (!btn) return;
+
+  const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(CONFIG.WHOLESALE_WHATSAPP_MSG)}`;
+  btn.href = url;
 }
 
 // ==========================================
