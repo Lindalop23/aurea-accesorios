@@ -5,28 +5,32 @@
  * 
  * 📌 GUÍA PRÁCTICA: CÓMO ESCALAR TU CATÁLOGO A 200+ PRODUCTOS ÚNICOS:
  * 
- * Actualmente dispones de los códigos maestros base (ej: PRODZ01, PRODA06, PRODCad11, etc.).
- * Para agregar todas las variaciones físicas reales de tu inventario:
+ * Los productos se organizan con códigos internos agrupables por categoría y precio,
+ * usando sufijos secuenciales `-1`, `-2`, `-3`, etc. para cada variante:
  * 
- * 1. Simplemente COPIA y DUPLICA la fila del producto base que corresponda.
- * 2. Añade un sufijo numérico al `id` y al archivo en `imagen`:
- *    - Producto Base:      { id: "PRODZ01",   ... imagen: "./assets/images/catalogo/PRODZ01.jpg" }
- *    - Variación 1 (Foto): { id: "PRODZ01_1", ... imagen: "./assets/images/catalogo/PRODZ01_1.jpg" }
- *    - Variación 2 (Foto): { id: "PRODZ01_2", ... imagen: "./assets/images/catalogo/PRODZ01_2.jpg" }
- *    - Variación 3 (Foto): { id: "PRODZ01_3", ... imagen: "./assets/images/catalogo/PRODZ01_3.jpg" }
+ * 1. Formato del código interno (`id`):
+ *    - Categoría + precio + variante: `<categoria>-<precio>-<N>`
+ *    - Ejemplo Zarcillos de $6:   `zarcillos-6-1`, `zarcillos-6-2`, `zarcillos-6-3`
+ *    - Ejemplo Zarcillos de $8,5: `zarcillos-8-5-1`, `zarcillos-8-5-2`
+ *    - Ejemplo sin precio aún:    `monederos-cot-1`
+ * 
+ * 2. Para agregar una nueva pieza del mismo grupo y precio:
+ *    - Duplica la fila correspondiente y sube el sufijo (`-1` → `-2` → `-3`).
+ *    - Actualiza `variante` (`"Ref. 1"`, `"Ref. 2"`, ...) y la ruta de `imagen`.
  * 
  * 3. Campos editables en cada producto:
- *    - id: Código único identificador (debe coincidir con el nombre de tu foto .jpg)
- *    - nombre: Nombre de la joya (ej: "Zarcillos Flor de Loto Oro" o deja "[NOMBRE AQUÍ]")
+ *    - id: Código interno único (debe coincidir con el nombre de tu foto .jpg; no se muestra al cliente)
+ *    - nombre: Nombre comercial opcional (si queda vacío `""`, la tienda muestra la categoría limpia)
+ *    - variante: Etiqueta corta opcional para diferenciar piezas del mismo grupo (ej: "Ref. 1", "Ref. 2")
  *    - precio: Precio de venta en dólares (ej: "7", "3,5", "8,5", o "" si es a cotizar)
- *    - categoria: Categoría a la que pertenece (Zarcillos, Anillos, Pulseras, etc.)
- *    - coleccion: Opcional (ej: "Día de la Madre", "Amor y Amistad", "Diciembre", o "")
- *    - imagen: Ruta exacta a la foto: "./assets/images/catalogo/TU_ID.jpg"
+ *    - categoria: Categoría a la que pertenece (Anillos, Brazaletes, Cadenas, Relojes, Vintage, etc.)
+ *    - coleccion: Opcional (ej: "amor-y-amistad", "diciembre", "dia-de-las-madres", o "")
+ *    - imagen: Ruta exacta a la foto: "./assets/images/catalogo/<id>.jpg"
  * 
  * 📸 CÓMO SUBIR TUS FOTOGRAFÍAS:
  * Guarda tus fotos en formato .jpg directamente dentro de la carpeta:
  * 📁 assets/images/catalogo/
- * Por ejemplo: PRODZ01.jpg, PRODZ01_1.jpg, PRODZ01_2.jpg, PRODA06.jpg, etc.
+ * Por ejemplo: anillos-6-1.jpg, zarcillos-6-1.jpg, zarcillos-6-2.jpg, etc.
  * 
  * 💡 RESPALDO INTELIGENTE (FALLBACK):
  * Si agregas un producto y aún no has subido su foto física, el sistema mostrará
@@ -37,44 +41,44 @@
 
 const productos = [
   // --- ANILLOS ---
-  { id: "PRODA06", nombre: "[NOMBRE AQUÍ]", precio: "6", categoria: "Anillos", coleccion: "", imagen: "./assets/images/catalogo/PRODA06.jpg" },
-  { id: "PRODA06_B", nombre: "[NOMBRE AQUÍ]", precio: "5", categoria: "Anillos", coleccion: "", imagen: "./assets/images/catalogo/PRODA06_B.jpg" },
+  { id: "anillos-5-1", nombre: "", variante: "Ref. 1", precio: "5", categoria: "Anillos", coleccion: "", imagen: "./assets/images/catalogo/anillos-5-1.jpg" },
+  { id: "anillos-6-1", nombre: "", variante: "Ref. 1", precio: "6", categoria: "Anillos", coleccion: "", imagen: "./assets/images/catalogo/anillos-6-1.jpg" },
 
   // --- BRAZALETES ---
-  { id: "PRODBr08", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Brazaletes", coleccion: "", imagen: "./assets/images/catalogo/PRODBr08.jpg" },
-  { id: "PRODBr09", nombre: "[NOMBRE AQUÍ]", precio: "12", categoria: "Brazaletes", coleccion: "", imagen: "./assets/images/catalogo/PRODBr09.jpg" },
+  { id: "brazaletes-8-5-1", nombre: "", variante: "Ref. 1", precio: "8,5", categoria: "Brazaletes", coleccion: "", imagen: "./assets/images/catalogo/brazaletes-8-5-1.jpg" },
+  { id: "brazaletes-12-1", nombre: "", variante: "Ref. 1", precio: "12", categoria: "Brazaletes", coleccion: "", imagen: "./assets/images/catalogo/brazaletes-12-1.jpg" },
 
   // --- CADENAS ---
-  { id: "PRODCad11", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Cadenas", coleccion: "", imagen: "./assets/images/catalogo/PRODCad11.jpg" },
-  { id: "PRODCad12", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Cadenas", coleccion: "", imagen: "./assets/images/catalogo/PRODCad12.jpg" },
+  { id: "cadenas-7-1", nombre: "", variante: "Ref. 1", precio: "7", categoria: "Cadenas", coleccion: "", imagen: "./assets/images/catalogo/cadenas-7-1.jpg" },
+  { id: "cadenas-8-5-1", nombre: "", variante: "Ref. 1", precio: "8,5", categoria: "Cadenas", coleccion: "", imagen: "./assets/images/catalogo/cadenas-8-5-1.jpg" },
 
   // --- JUEGOS ---
-  { id: "PRODJueg09", nombre: "[NOMBRE AQUÍ]", precio: "12", categoria: "Juegos", coleccion: "", imagen: "./assets/images/catalogo/PRODJueg09.jpg" },
+  { id: "juegos-12-1", nombre: "", variante: "Ref. 1", precio: "12", categoria: "Juegos", coleccion: "", imagen: "./assets/images/catalogo/juegos-12-1.jpg" },
 
   // --- LENTES ---
-  { id: "PRODLen08", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Lentes", coleccion: "", imagen: "./assets/images/catalogo/PRODLen08.jpg" },
-  { id: "PRODLen14", nombre: "[NOMBRE AQUÍ]", precio: "18,5", categoria: "Lentes", coleccion: "", imagen: "./assets/images/catalogo/PRODLen14.jpg" },
+  { id: "lentes-8-5-1", nombre: "", variante: "Ref. 1", precio: "8,5", categoria: "Lentes", coleccion: "", imagen: "./assets/images/catalogo/lentes-8-5-1.jpg" },
+  { id: "lentes-18-5-1", nombre: "", variante: "Ref. 1", precio: "18,5", categoria: "Lentes", coleccion: "", imagen: "./assets/images/catalogo/lentes-18-5-1.jpg" },
 
   // --- MONEDEROS ---
-  { id: "PRODMon17", nombre: "[NOMBRE AQUÍ]", precio: "", categoria: "Monederos", coleccion: "", imagen: "./assets/images/catalogo/PRODMon17.jpg" },
+  { id: "monederos-cot-1", nombre: "", variante: "Ref. 1", precio: "", categoria: "Monederos", coleccion: "", imagen: "./assets/images/catalogo/monederos-cot-1.jpg" },
 
   // --- PULSERAS ---
-  { id: "PRODPul07", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/PRODPul07.jpg" },
-  { id: "PRODPul08", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/PRODPul08.jpg" },
-  { id: "PRODPul10", nombre: "[NOMBRE AQUÍ]", precio: "4,5", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/PRODPul10.jpg" },
+  { id: "pulseras-4-5-1", nombre: "", variante: "Ref. 1", precio: "4,5", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/pulseras-4-5-1.jpg" },
+  { id: "pulseras-7-1", nombre: "", variante: "Ref. 1", precio: "7", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/pulseras-7-1.jpg" },
+  { id: "pulseras-8-5-1", nombre: "", variante: "Ref. 1", precio: "8,5", categoria: "Pulseras", coleccion: "", imagen: "./assets/images/catalogo/pulseras-8-5-1.jpg" },
 
   // --- RELOJES ---
-  { id: "PRODRel13", nombre: "[NOMBRE AQUÍ]", precio: "10", categoria: "Relojes", coleccion: "", imagen: "./assets/images/catalogo/PRODRel13.jpg" },
+  { id: "relojes-10-1", nombre: "", variante: "Ref. 1", precio: "10", categoria: "Relojes", coleccion: "", imagen: "./assets/images/catalogo/relojes-10-1.jpg" },
 
   // --- VINTAGE ---
-  { id: "PRODVint16", nombre: "[NOMBRE AQUÍ]", precio: "15", categoria: "Vintage", coleccion: "", imagen: "./assets/images/catalogo/PRODVint16.jpg" },
+  { id: "vintage-15-1", nombre: "", variante: "Ref. 1", precio: "15", categoria: "Vintage", coleccion: "", imagen: "./assets/images/catalogo/vintage-15-1.jpg" },
 
   // --- ZARCILLOS ---
-  { id: "PRODZ01", nombre: "[NOMBRE AQUÍ]", precio: "7", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/PRODZ01.jpg" },
-  { id: "PRODZ02", nombre: "[NOMBRE AQUÍ]", precio: "3,5", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/PRODZ02.jpg" },
-  { id: "PRODZ03", nombre: "[NOMBRE AQUÍ]", precio: "6", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/PRODZ03.jpg" },
-  { id: "PRODZ04", nombre: "[NOMBRE AQUÍ]", precio: "8,5", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/PRODZ04.jpg" },
-  { id: "PRODZ05", nombre: "[NOMBRE AQUÍ]", precio: "6", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/PRODZ05.jpg" }
+  { id: "zarcillos-3-5-1", nombre: "", variante: "Ref. 1", precio: "3,5", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-3-5-1.jpg" },
+  { id: "zarcillos-6-1", nombre: "", variante: "Ref. 1", precio: "6", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-6-1.jpg" },
+  { id: "zarcillos-6-2", nombre: "", variante: "Ref. 2", precio: "6", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-6-2.jpg" },
+  { id: "zarcillos-7-1", nombre: "", variante: "Ref. 1", precio: "7", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-7-1.jpg" },
+  { id: "zarcillos-8-5-1", nombre: "", variante: "Ref. 1", precio: "8,5", categoria: "Zarcillos", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-8-5-1.jpg" }
 ];
 
 // Metadatos decorativos y de presentación para cada categoría detectada en el inventario

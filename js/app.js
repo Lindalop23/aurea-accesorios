@@ -114,10 +114,23 @@ function saveCartToStorage() {
 }
 
 function getProductDisplayName(product) {
-  if (product.nombre && product.nombre.trim() !== '' && product.nombre !== '[NOMBRE AQUÍ]') {
-    return product.nombre;
+  if (product.nombre && product.nombre.trim() !== '' && product.nombre.trim() !== '[NOMBRE AQUÍ]') {
+    return product.nombre.trim();
   }
-  return `${product.categoria} (${product.id})`;
+  return product.categoria;
+}
+
+function getProductVariantLabel(product) {
+  if (product.variante && product.variante.trim() !== '') {
+    return product.variante.trim();
+  }
+  if (product.id) {
+    const match = String(product.id).match(/-(\d+)$/);
+    if (match) {
+      return `Ref. ${match[1]}`;
+    }
+  }
+  return '';
 }
 
 function getProductFallbackImage(categoria) {
@@ -132,6 +145,7 @@ function addToCart(productId, quantity = 1) {
   if (!product) return;
 
   const displayName = getProductDisplayName(product);
+  const variantLabel = getProductVariantLabel(product);
   const numericPrice = parsePrecio(product.precio);
   const fallbackImg = getProductFallbackImage(product.categoria);
 
@@ -147,6 +161,7 @@ function addToCart(productId, quantity = 1) {
     AppState.cart.push({
       id: product.id,
       nombre: displayName,
+      variante: variantLabel,
       precio: numericPrice,
       precioOriginal: product.precio,
       categoria: product.categoria,
@@ -159,7 +174,8 @@ function addToCart(productId, quantity = 1) {
   saveCartToStorage();
   updateCartCounters();
   renderCartDrawer();
-  showToast(`¡"${displayName}" añadido al carrito! ✨`);
+  const toastLabel = variantLabel ? `${displayName} · ${variantLabel}` : displayName;
+  showToast(`¡"${toastLabel}" añadido al carrito! ✨`);
 }
 
 function updateCartQuantity(productId, delta) {
@@ -240,6 +256,7 @@ function renderCartDrawer() {
 
   let itemsHTML = '';
   AppState.cart.forEach(item => {
+    const variantLabel = getProductVariantLabel(item);
     const subtotalText = item.precio > 0 
       ? `${CONFIG.CURRENCY_SYMBOL}${(item.precio * item.quantity).toFixed(2)}`
       : 'Por cotizar';
@@ -252,17 +269,16 @@ function renderCartDrawer() {
       <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-crema/20 shadow-sm transition hover:border-crema-oscuro/40">
         <img 
           src="${item.imagen}" 
-          alt="${item.nombre}" 
+          alt="${item.nombre}${variantLabel ? ` - ${variantLabel}` : ''}" 
           class="w-16 h-16 object-cover rounded-lg border border-crema-claro bg-gris"
           onerror="this.onerror=null; this.src='${item.fallbackImagen}'"
         />
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] font-mono font-bold bg-gris text-negro px-1.5 py-0.5 rounded">${item.id}</span>
-            <p class="text-xs uppercase tracking-wider text-crema-oscuro font-medium truncate">${item.categoria}</p>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-semibold text-negro truncate">${item.nombre}</h4>
           </div>
-          <h4 class="text-sm font-semibold text-negro truncate mt-0.5">${item.nombre}</h4>
-          <p class="text-xs text-negro/70 font-medium">${unitPriceText}</p>
+          ${variantLabel ? `<p class="text-[11px] uppercase tracking-wider text-crema-oscuro font-medium mt-0.5">${variantLabel}</p>` : ''}
+          <p class="text-xs text-negro/70 font-medium mt-0.5">${unitPriceText}</p>
           
           <div class="flex items-center gap-2 mt-2">
             <div class="inline-flex items-center border border-crema/30 rounded-lg bg-gris/50">
@@ -358,10 +374,12 @@ function finalizeOrderToWhatsApp() {
   // 2. Lista detallada de productos (nombre, cantidad y precio unitario)
   message += `🛍️ *Lista detallada de productos:*\n`;
   AppState.cart.forEach((item, index) => {
+    const variantLabel = getProductVariantLabel(item);
+    const itemLabel = variantLabel ? `${item.nombre} (${variantLabel})` : item.nombre;
     const unitPriceStr = item.precio > 0
       ? `$${item.precio.toFixed(2)}`
       : 'Por cotizar';
-    message += `${index + 1}. *${item.nombre}* | Cantidad: ${item.quantity} | Precio unitario: ${unitPriceStr}\n`;
+    message += `${index + 1}. *${itemLabel}* | Cantidad: ${item.quantity} | Precio unitario: ${unitPriceStr}\n`;
   });
 
   const totalUSD = getCartTotal();
@@ -551,10 +569,11 @@ function renderProductsCatalog() {
     if (AppState.searchQuery.trim() !== '') {
       const q = AppState.searchQuery.toLowerCase();
       const matchName = product.nombre && product.nombre.toLowerCase().includes(q);
+      const matchVariant = getProductVariantLabel(product).toLowerCase().includes(q);
       const matchId = product.id && product.id.toLowerCase().includes(q);
       const matchCat = product.categoria && product.categoria.toLowerCase().includes(q);
       const matchCol = product.coleccion && product.coleccion.toLowerCase().includes(q);
-      if (!matchName && !matchId && !matchCat && !matchCol) return false;
+      if (!matchName && !matchVariant && !matchId && !matchCat && !matchCol) return false;
     }
 
     return true;
@@ -578,11 +597,18 @@ function renderProductsCatalog() {
       return priceB - priceA;
     });
   } else {
-    // Orden alfabético por defecto (A-Z)
+    // Orden alfabético por defecto (A-Z), agrupado luego por precio y variante
     filtered.sort((a, b) => {
-      const nameA = getProductDisplayName(a);
-      const nameB = getProductDisplayName(b);
-      return nameA.localeCompare(nameB, 'es', { sensitivity: 'base' });
+      const nameDiff = getProductDisplayName(a).localeCompare(getProductDisplayName(b), 'es', { sensitivity: 'base' });
+      if (nameDiff !== 0) return nameDiff;
+      const priceA = parsePrecio(a.precio);
+      const priceB = parsePrecio(b.precio);
+      if (priceA !== priceB) {
+        if (priceA === 0) return 1;
+        if (priceB === 0) return -1;
+        return priceA - priceB;
+      }
+      return getProductVariantLabel(a).localeCompare(getProductVariantLabel(b), 'es', { numeric: true, sensitivity: 'base' });
     });
   }
 
@@ -640,8 +666,8 @@ function renderProductsCatalog() {
   let html = '';
   filtered.forEach(p => {
     const displayName = getProductDisplayName(p);
+    const variantLabel = getProductVariantLabel(p);
     const fallbackImg = getProductFallbackImage(p.categoria);
-    const numericPrice = parsePrecio(p.precio);
     const formattedPrice = formatearPrecio(p.precio);
 
     const imageSrc = (p.imagen && p.imagen.trim() !== '') ? p.imagen : `./assets/images/catalogo/${p.id}.jpg`;
@@ -653,22 +679,19 @@ function renderProductsCatalog() {
         <div class="relative overflow-hidden bg-gris aspect-square">
           <img 
             src="${imageSrc}" 
-            alt="${displayName}" 
+            alt="${displayName}${variantLabel ? ` - ${variantLabel}` : ''}" 
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             onerror="this.onerror=null; this.src='${fallbackImg}'"
           />
           
-          <!-- Badges de Código SKU y Colección -->
-          <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-            <span class="bg-negro/90 backdrop-blur-sm text-crema text-[10px] font-mono font-bold px-2 py-0.5 rounded shadow">
-              ${p.id}
-            </span>
-            ${p.coleccion ? `
+          <!-- Badge de Colección (sin códigos técnicos visibles) -->
+          ${p.coleccion ? `
+            <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
               <span class="bg-[#ab8b6e] text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">
                 ${p.coleccion}
               </span>
-            ` : ''}
-          </div>
+            </div>
+          ` : ''}
 
           <!-- Botón flotante consulta rápida WhatsApp -->
           <button 
@@ -686,6 +709,11 @@ function renderProductsCatalog() {
             <h3 class="font-serif-luxury text-lg font-bold text-negro group-hover:text-crema-oscuro transition-colors line-clamp-1">
               ${displayName}
             </h3>
+            ${variantLabel ? `
+              <p class="text-[11px] uppercase tracking-wider text-crema-oscuro font-medium mt-0.5">
+                ${variantLabel}
+              </p>
+            ` : ''}
           </div>
 
           <!-- Precio y Botón Añadir -->
@@ -775,9 +803,11 @@ function quickWhatsAppInquiry(productId) {
   if (!product) return;
 
   const displayName = getProductDisplayName(product);
+  const variantLabel = getProductVariantLabel(product);
   const formattedPrice = formatearPrecio(product.precio);
 
-  const msg = `✨ *¡Hola Áurea Accesorios!* ✨\nMe encantó esta pieza de su inventario online y deseo consultar disponibilidad:\n\n• *Código:* ${product.id}\n• *Pieza:* ${displayName}\n• *Categoría:* ${product.categoria}\n• *Precio:* ${formattedPrice}\n\n¿Tienen envíos disponibles a mi ciudad? (Envíos desde Mérida, Venezuela). ¡Muchas gracias!`;
+  const variantLine = variantLabel ? `• *Referencia:* ${variantLabel}\n` : '';
+  const msg = `✨ *¡Hola, Áurea accesorios!* ✨\nMe encantó esta pieza de su catálogo online y deseo consultar disponibilidad:\n\n• *Pieza:* ${displayName}\n${variantLine}• *Categoría:* ${product.categoria}\n• *Precio:* ${formattedPrice}\n\n¿Tienen envíos disponibles a mi ciudad? (Envíos desde Mérida, Venezuela). ¡Muchas gracias!`;
   const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
 }
