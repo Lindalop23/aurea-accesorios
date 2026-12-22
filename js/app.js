@@ -121,18 +121,24 @@ function saveCartToStorage() {
 }
 
 function getProductDisplayName(product) {
-  if (product.nombre && product.nombre.trim() !== '' && product.nombre.trim() !== '[NOMBRE AQUÍ]') {
-    return product.nombre.trim();
+  const nombre = product.nombre ? String(product.nombre).trim() : '';
+  if (nombre !== '' && nombre !== '[NOMBRE AQUÍ]' && !/^PROD/i.test(nombre)) {
+    return nombre;
+  }
+  if (product.subgrupo && String(product.subgrupo).trim() !== '') {
+    return `${product.categoria} · ${String(product.subgrupo).trim()}`;
   }
   return product.categoria;
 }
 
 function getProductVariantLabel(product) {
-  if (product.referencia && product.referencia.trim() !== '') {
-    return product.referencia.trim();
+  const ref = product.referencia ? String(product.referencia).trim() : '';
+  if (ref !== '' && !/^PROD/i.test(ref)) {
+    return ref;
   }
-  if (product.variante && product.variante.trim() !== '') {
-    return product.variante.trim();
+  const vari = product.variante ? String(product.variante).trim() : '';
+  if (vari !== '' && !/^PROD/i.test(vari)) {
+    return vari;
   }
   if (product.id) {
     const match = String(product.id).match(/-(\d+)$/);
@@ -182,6 +188,7 @@ function addToCart(productId, quantity = 1) {
     AppState.cart.push({
       id: product.id,
       nombre: displayName,
+      subgrupo: String(product.subgrupo || '').trim(),
       referencia: variantLabel,
       archivo: product.archivo || `${product.id}.jpg`,
       codigo_lote: String(product.codigo_lote || '').trim(),
@@ -464,7 +471,7 @@ function renderCategoriesGrid() {
           />
           <div class="absolute inset-0 bg-gradient-to-t from-negro/75 via-negro/20 to-transparent"></div>
           <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-semibold text-negro shadow">
-            ${productCount} piezas
+            ${productCount > 0 ? `${productCount} ${productCount === 1 ? 'pieza' : 'piezas'}` : 'Próximamente'}
           </div>
         </div>
         <div class="p-4 text-center bg-white">
@@ -545,7 +552,7 @@ function renderFilterTabs() {
           : 'bg-white text-negro/80 hover:bg-crema-claro border border-crema-claro'
       }"
     >
-      Todas (${productos.length})
+      Todas${productos.length > 0 ? ` (${productos.length})` : ''}
     </button>
   `;
 
@@ -561,7 +568,7 @@ function renderFilterTabs() {
             : 'bg-white text-negro/80 hover:bg-crema-claro border border-crema-claro'
         }"
       >
-        ${catName} (${catCount})
+        ${catName}${catCount > 0 ? ` (${catCount})` : ''}
       </button>
     `;
   });
@@ -595,12 +602,13 @@ function renderProductsCatalog() {
     if (AppState.searchQuery.trim() !== '') {
       const q = AppState.searchQuery.toLowerCase();
       const matchName = product.nombre && product.nombre.toLowerCase().includes(q);
+      const matchSub = product.subgrupo && product.subgrupo.toLowerCase().includes(q);
       const matchVariant = getProductVariantLabel(product).toLowerCase().includes(q);
       const matchPrice = formatearPrecio(product.precio).toLowerCase().includes(q) || String(product.precio || '').toLowerCase().includes(q);
       const matchId = product.id && product.id.toLowerCase().includes(q);
       const matchCat = product.categoria && product.categoria.toLowerCase().includes(q);
       const matchCol = product.coleccion && product.coleccion.toLowerCase().includes(q);
-      if (!matchName && !matchVariant && !matchPrice && !matchId && !matchCat && !matchCol) return false;
+      if (!matchName && !matchSub && !matchVariant && !matchPrice && !matchId && !matchCat && !matchCol) return false;
     }
 
     return true;
@@ -666,7 +674,32 @@ function renderProductsCatalog() {
     }
   }
 
-  // Si no hay productos
+  // Si el catálogo está recién reiniciado (0 piezas activas)
+  if (productos.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full py-16 text-center bg-white/80 rounded-3xl border border-dashed border-crema-oscuro/40 p-8 space-y-4">
+        <div class="w-16 h-16 mx-auto bg-crema-claro rounded-full flex items-center justify-center text-crema-oscuro">
+          <i class="fas fa-gem text-2xl"></i>
+        </div>
+        <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-negro">Próximamente nueva colección</h3>
+        <p class="text-xs sm:text-sm text-negro/65 max-w-md mx-auto leading-relaxed">
+          Estamos renovando nuestro catálogo con piezas disponibles. Escríbenos por WhatsApp si deseas consultar disponibilidad al momento.
+        </p>
+        <a
+          href="https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(CONFIG.DEFAULT_WHATSAPP_MSG)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 mt-2 px-6 py-3 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-md transition"
+        >
+          <i class="fab fa-whatsapp text-sm"></i>
+          <span>Consultar por WhatsApp</span>
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  // Si no hay productos que coincidan con el filtro
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="col-span-full py-16 text-center bg-white/70 rounded-3xl border border-dashed border-crema-oscuro/40 p-8">
@@ -727,7 +760,7 @@ function renderProductsCatalog() {
             <div class="space-y-4">
               <div class="flex items-center gap-3">
                 <span class="inline-flex items-center gap-1.5 bg-[#161514] text-crema-claro text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm whitespace-nowrap">
-                  <span>${priceGroup.precioLabel}</span>
+                  <span>${priceGroup.groupLabel || priceGroup.precioLabel}</span>
                 </span>
                 <span class="text-xs text-negro/60 font-medium whitespace-nowrap">${groupCountLabel}</span>
                 <div class="flex-1 h-px bg-crema-claro"></div>

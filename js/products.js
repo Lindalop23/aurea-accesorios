@@ -3,84 +3,50 @@
  * ✨ ÁUREA ACCESORIOS - BASE DE DATOS DEL INVENTARIO (products.js)
  * ==============================================================================
  * 
- * 📌 GUÍA PARA ESCALAR A ~300 PIEZAS (10 CATEGORÍAS × MÚLTIPLES PRECIOS):
+ * 📌 CATÁLOGO REINICIADO DESDE CERO (0 PIEZAS ACTIVAS — SIN LEGADO):
+ * 
+ * El inventario anterior del Excel/plantilla fue descartado por completo.
+ * Los nuevos productos se importan desde:
+ *   C:\Users\LINDA\Documents\Antigravity\Áurea_Fotos_Entrada\<Categoria>\<Precio_o_Subgrupo>
+ * 
+ * Convención de subgrupos integrados (sin crear pestañas nuevas en el menú):
+ *   - Cadenas/Rosarios  -> categoria: "Cadenas",   subgrupo: "Rosarios"
+ *   - Zarcillos/Earcuff -> categoria: "Zarcillos", subgrupo: "Earcuff"
+ *   - Reloj/Reloj10     -> categoria: "Relojes",   precio: "10"
+ *   - Moenederos25      -> categoria: "Monederos", precio: "25"
  * 
  * Esquema estándar compatible con CSV y JSON (ver data/catalogo.schema.json y
  * data/catalogo.template.csv):
- *   - categoria  : Una de las 10 categorías activas (Anillos, Brazaletes, Cadenas,
- *                  Juegos, Lentes, Monederos, Pulseras, Relojes, Vintage, Zarcillos)
- *   - precio     : Precio en USD (ej: "5", "8,5", "12" o "" si es a consultar)
- *   - referencia : Numeración limpia dentro del grupo categoria + precio
- *                  ("Ref. 1", "Ref. 2", "Ref. 3"...). No usar códigos PROD...
+ *   - categoria  : Categoría principal activa
+ *   - precio     : Precio en USD (ej: "3,5", "5", "8,5", "25" o "" si es a consultar)
+ *   - subgrupo   : Opcional (ej: "Rosarios" dentro de Cadenas, "Earcuff" en Zarcillos)
+ *   - referencia : Numeración limpia por grupo ("Ref. 1", "Ref. 2"...). Sin códigos PROD...
  *   - archivo    : Nombre exacto del archivo dentro de assets/images/catalogo/
- *                  (ej: "zarcillos-6-1.jpg", "zarcillos-6-2.jpg")
- *   - id         : Código interno opcional (si se omite, se deriva de `archivo`)
+ *   - id         : Código interno generado desde cero (no visible al cliente)
  *   - nombre     : Nombre comercial opcional (si queda "", se muestra `categoria`)
  *   - coleccion  : Opcional ("amor-y-amistad", "diciembre", "dia-de-las-madres" o "")
  *   - codigo_lote: Control interno opcional de lote/precio (nunca visible como título
  *                  al cliente; se incluye solo en el resumen de pedido de WhatsApp si existe)
  * 
- * 🔄 AUDITORÍA ANTES DE HACER COMMIT:
+ * 🔄 IMPORTAR Y AUDITAR ANTES DE HACER COMMIT:
+ *   powershell -ExecutionPolicy Bypass -File scripts/importar-catalogo.ps1
  *   powershell -ExecutionPolicy Bypass -File scripts/auditar-catalogo.ps1
- *   powershell -ExecutionPolicy Bypass -File scripts/auditar-catalogo.ps1 -SourcePath data/catalogo.template.csv
  * 
  * 💡 CARGA EXTERNA OPCIONAL:
  * Para cargar ~300 piezas desde un archivo CSV o JSON externo en lugar del arreglo
  * inline, define `CATALOGO_CONFIG.externalSourceUrl = "./data/catalogo.csv"` (o `.json`).
  * Si queda en `""`, se usa el arreglo `productos` directamente (funciona incluso sin servidor).
- * 
- * 💡 RESPALDO INTELIGENTE (FALLBACK):
- * Si una pieza aún no tiene su foto física en `assets/images/catalogo/`, se muestra
- * automáticamente la imagen de respaldo de su categoría.
  * ==============================================================================
  */
 
 const CATALOGO_CONFIG = {
   imagesDir: "./assets/images/catalogo/",
+  inputDir: "C:\\Users\\LINDA\\Documents\\Antigravity\\Áurea_Fotos_Entrada",
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-let productos = [
-  // --- ANILLOS ---
-  { id: "anillos-5-1", categoria: "Anillos", precio: "5", referencia: "Ref. 1", archivo: "anillos-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/anillos-5-1.jpg" },
-  { id: "anillos-6-1", categoria: "Anillos", precio: "6", referencia: "Ref. 1", archivo: "anillos-6-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/anillos-6-1.jpg" },
-
-  // --- BRAZALETES ---
-  { id: "brazaletes-8-5-1", categoria: "Brazaletes", precio: "8,5", referencia: "Ref. 1", archivo: "brazaletes-8-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/brazaletes-8-5-1.jpg" },
-  { id: "brazaletes-12-1", categoria: "Brazaletes", precio: "12", referencia: "Ref. 1", archivo: "brazaletes-12-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/brazaletes-12-1.jpg" },
-
-  // --- CADENAS ---
-  { id: "cadenas-7-1", categoria: "Cadenas", precio: "7", referencia: "Ref. 1", archivo: "cadenas-7-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/cadenas-7-1.jpg" },
-  { id: "cadenas-8-5-1", categoria: "Cadenas", precio: "8,5", referencia: "Ref. 1", archivo: "cadenas-8-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/cadenas-8-5-1.jpg" },
-
-  // --- JUEGOS ---
-  { id: "juegos-12-1", categoria: "Juegos", precio: "12", referencia: "Ref. 1", archivo: "juegos-12-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/juegos-12-1.jpg" },
-
-  // --- LENTES ---
-  { id: "lentes-8-5-1", categoria: "Lentes", precio: "8,5", referencia: "Ref. 1", archivo: "lentes-8-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/lentes-8-5-1.jpg" },
-  { id: "lentes-18-5-1", categoria: "Lentes", precio: "18,5", referencia: "Ref. 1", archivo: "lentes-18-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/lentes-18-5-1.jpg" },
-
-  // --- MONEDEROS ---
-  { id: "monederos-cot-1", categoria: "Monederos", precio: "", referencia: "Ref. 1", archivo: "monederos-cot-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/monederos-cot-1.jpg" },
-
-  // --- PULSERAS ---
-  { id: "pulseras-4-5-1", categoria: "Pulseras", precio: "4,5", referencia: "Ref. 1", archivo: "pulseras-4-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/pulseras-4-5-1.jpg" },
-  { id: "pulseras-7-1", categoria: "Pulseras", precio: "7", referencia: "Ref. 1", archivo: "pulseras-7-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/pulseras-7-1.jpg" },
-  { id: "pulseras-8-5-1", categoria: "Pulseras", precio: "8,5", referencia: "Ref. 1", archivo: "pulseras-8-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/pulseras-8-5-1.jpg" },
-
-  // --- RELOJES ---
-  { id: "relojes-10-1", categoria: "Relojes", precio: "10", referencia: "Ref. 1", archivo: "relojes-10-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/relojes-10-1.jpg" },
-
-  // --- VINTAGE ---
-  { id: "vintage-15-1", categoria: "Vintage", precio: "15", referencia: "Ref. 1", archivo: "vintage-15-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/vintage-15-1.jpg" },
-
-  // --- ZARCILLOS ---
-  { id: "zarcillos-3-5-1", categoria: "Zarcillos", precio: "3,5", referencia: "Ref. 1", archivo: "zarcillos-3-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-3-5-1.jpg" },
-  { id: "zarcillos-6-1", categoria: "Zarcillos", precio: "6", referencia: "Ref. 1", archivo: "zarcillos-6-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-6-1.jpg" },
-  { id: "zarcillos-6-2", categoria: "Zarcillos", precio: "6", referencia: "Ref. 2", archivo: "zarcillos-6-2.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-6-2.jpg" },
-  { id: "zarcillos-7-1", categoria: "Zarcillos", precio: "7", referencia: "Ref. 1", archivo: "zarcillos-7-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-7-1.jpg" },
-  { id: "zarcillos-8-5-1", categoria: "Zarcillos", precio: "8,5", referencia: "Ref. 1", archivo: "zarcillos-8-5-1.jpg", nombre: "", coleccion: "", imagen: "./assets/images/catalogo/zarcillos-8-5-1.jpg" }
-];
+// Catálogo inicial vacío (0 piezas activas — listo para la nueva carga de mercancía)
+let productos = [];
 
 // Metadatos decorativos y de presentación para cada categoría detectada en el inventario
 const CATEGORIAS_METADATA = {
@@ -151,14 +117,23 @@ const COLECCIONES_DATA = [
   }
 ];
 
-// Helper: Extraer lista única de categorías desde el inventario real en estricto orden alfabético (A-Z)
+// Helper: Extraer lista única de categorías en orden alfabético (A-Z).
+// Cuando el catálogo está en modo inicial (0 piezas), conserva la estructura desde CATEGORIAS_METADATA.
 function obtenerCategoriasUnicas() {
   const cats = [];
-  productos.forEach(p => {
-    if (p.categoria && !cats.includes(p.categoria)) {
-      cats.push(p.categoria);
-    }
-  });
+  if (productos.length > 0) {
+    productos.forEach(p => {
+      if (p.categoria && !cats.includes(p.categoria)) {
+        cats.push(p.categoria);
+      }
+    });
+  } else if (typeof CATEGORIAS_METADATA !== 'undefined') {
+    Object.keys(CATEGORIAS_METADATA).forEach(cat => {
+      if (!cats.includes(cat)) {
+        cats.push(cat);
+      }
+    });
+  }
   return cats.sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
 }
 
@@ -184,22 +159,31 @@ function formatearPrecio(precioStr) {
 function normalizarProducto(raw, fallbackRefNum = 1) {
   const categoria = String(raw.categoria || '').trim();
   const precio = raw.precio === null || raw.precio === undefined ? '' : String(raw.precio).trim();
+  const subgrupo = String(raw.subgrupo || '').trim();
   const archivoRaw = String(raw.archivo || '').trim();
   const imagenRaw = String(raw.imagen || '').trim();
   const archivo = archivoRaw || (imagenRaw ? imagenRaw.split('/').pop() : '');
   const idFromFile = archivo ? archivo.replace(/\.[^.]+$/, '') : '';
-  const id = String(raw.id || idFromFile || `${categoria.toLowerCase()}-${fallbackRefNum}`).trim();
+  const slugCat = categoria.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slugSub = subgrupo ? `-${subgrupo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` : '';
+  const priceNum = parsePrecio(precio);
+  const slugPrice = priceNum > 0 ? `-${String(priceNum).replace('.', '-')}` : '-cot';
+  const id = String(raw.id || idFromFile || `${slugCat}${slugSub}${slugPrice}-${fallbackRefNum}`).trim();
   const refRaw = String(raw.referencia || raw.variante || '').trim();
-  const referencia = refRaw || `Ref. ${fallbackRefNum}`;
+  const cleanRef = /^PROD/i.test(refRaw) ? '' : refRaw;
+  const referencia = cleanRef || `Ref. ${fallbackRefNum}`;
+  const nombreRaw = String(raw.nombre || '').trim();
+  const nombre = (nombreRaw === '[NOMBRE AQUÍ]' || /^PROD/i.test(nombreRaw)) ? '' : nombreRaw;
   const imagen = imagenRaw || (archivo ? `${CATALOGO_CONFIG.imagesDir}${archivo}` : `${CATALOGO_CONFIG.imagesDir}${id}.jpg`);
 
   return {
     id,
     categoria,
     precio,
+    subgrupo,
     referencia,
     archivo: archivo || `${id}.jpg`,
-    nombre: String(raw.nombre || '').trim(),
+    nombre,
     coleccion: String(raw.coleccion || '').trim(),
     codigo_lote: String(raw.codigo_lote || '').trim(),
     imagen
@@ -276,8 +260,8 @@ async function cargarCatalogoExterno(url = CATALOGO_CONFIG.externalSourceUrl) {
   return productos;
 }
 
-// Helper: Agrupar productos por categoría (A-Z) y subgrupos de precio ascendente
-// Asigna numeración limpia (Ref. 1, Ref. 2, Ref. 3...) dentro de cada (categoria, precio).
+// Helper: Agrupar productos por categoría (A-Z) y subgrupos de (subgrupo, precio)
+// Asigna numeración limpia (Ref. 1, Ref. 2, Ref. 3...) dentro de cada grupo.
 function agruparCatalogoPorCategoriaYPrecio(lista) {
   const catMap = new Map();
 
@@ -286,18 +270,26 @@ function agruparCatalogoPorCategoriaYPrecio(lista) {
     if (!catMap.has(cat)) {
       catMap.set(cat, new Map());
     }
-    const priceMap = catMap.get(cat);
+    const groupMap = catMap.get(cat);
+    const subgrupo = String(p.subgrupo || '').trim();
     const priceNum = parsePrecio(p.precio);
-    const priceKey = priceNum.toFixed(2);
-    if (!priceMap.has(priceKey)) {
-      priceMap.set(priceKey, {
-        key: priceKey,
+    const priceLabel = priceNum === 0 ? 'Consultar' : `$${priceNum.toFixed(2)}`;
+    const groupKey = `${subgrupo.toLowerCase()}|${priceNum.toFixed(2)}`;
+    const groupLabel = subgrupo
+      ? (priceNum === 0 ? subgrupo : `${subgrupo} · ${priceLabel}`)
+      : priceLabel;
+
+    if (!groupMap.has(groupKey)) {
+      groupMap.set(groupKey, {
+        key: groupKey,
+        subgrupo,
         precioNum: priceNum,
-        precioLabel: priceNum === 0 ? 'Consultar' : `$${priceNum.toFixed(2)}`,
+        precioLabel,
+        groupLabel,
         items: []
       });
     }
-    priceMap.get(priceKey).items.push(p);
+    groupMap.get(groupKey).items.push(p);
   });
 
   const categoriasOrdenadas = Array.from(catMap.keys())
@@ -305,8 +297,15 @@ function agruparCatalogoPorCategoriaYPrecio(lista) {
 
   return categoriasOrdenadas.map(cat => {
     const gruposPrecio = Array.from(catMap.get(cat).values()).sort((a, b) => {
-      if (a.precioNum === 0) return 1;
-      if (b.precioNum === 0) return -1;
+      // Grupos de precio directo primero, subgrupos con nombre (ej. Rosarios, Earcuff) después
+      if (!a.subgrupo && b.subgrupo) return -1;
+      if (a.subgrupo && !b.subgrupo) return 1;
+      if (a.subgrupo && b.subgrupo) {
+        const subDiff = a.subgrupo.localeCompare(b.subgrupo, 'es', { sensitivity: 'base' });
+        if (subDiff !== 0) return subDiff;
+      }
+      if (a.precioNum === 0 && b.precioNum !== 0) return 1;
+      if (b.precioNum === 0 && a.precioNum !== 0) return -1;
       return a.precioNum - b.precioNum;
     });
 
@@ -319,12 +318,11 @@ function agruparCatalogoPorCategoriaYPrecio(lista) {
         if (cmp !== 0) return cmp;
         return String(a.id || '').localeCompare(String(b.id || ''), 'es', { numeric: true, sensitivity: 'base' });
       });
-      grupo.items = grupo.items.map((item, idx) => ({
-        product: item,
-        displayRef: (item.referencia && item.referencia.trim() !== '')
-          ? item.referencia.trim()
-          : `Ref. ${idx + 1}`
-      }));
+      grupo.items = grupo.items.map((item, idx) => {
+        const rawRef = String(item.referencia || '').trim();
+        const cleanRef = (rawRef && !/^PROD/i.test(rawRef)) ? rawRef : `Ref. ${idx + 1}`;
+        return { product: item, displayRef: cleanRef };
+      });
       total += grupo.items.length;
     });
 

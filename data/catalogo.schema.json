@@ -29,6 +29,10 @@
         "type": ["string", "number"],
         "description": "Precio en USD (acepta punto o coma decimal, ej: \"8,5\", 8.5, \"12\", o \"\" si es a consultar)."
       },
+      "subgrupo": {
+        "type": "string",
+        "description": "Subgrupo opcional dentro de una categoría existente (ej: \"Rosarios\" dentro de Cadenas, \"Earcuff\" dentro de Zarcillos). No crea pestaña nueva en el menú principal."
+      },
       "referencia": {
         "type": "string",
         "minLength": 1,

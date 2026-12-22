@@ -2,23 +2,21 @@
 .SYNOPSIS
   Auditoría local del catálogo de Áurea Accesorios antes de hacer commit.
 .DESCRIPTION
+  Tolerante a modo inicial (0 piezas activas) y a carpetas vacías en Áurea_Fotos_Entrada.
   Verifica:
+    - Estado de carpetas de entrada en Áurea_Fotos_Entrada
     - Fotos faltantes en assets/images/catalogo/
-    - Duplicados de id/código interno, archivo y referencia por (categoria, precio)
+    - Duplicados de id/código interno, archivo y referencia por (categoria, subgrupo, precio)
     - Archivos de imagen sin asignar dentro de assets/images/catalogo/
-    - Categorías fuera de las 10 oficiales, precios vacíos ("Consultar") y rastros PROD...
-  Soporta auditar:
-    - js/products.js (por defecto)
-    - Archivo CSV con columnas: categoria,precio,referencia,archivo[,nombre,coleccion]
-    - Archivo JSON que cumpla data/catalogo.schema.json
+    - Categorías fuera del esquema, precios inválidos, sin precio (Consultar) y rastros PROD...
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts/auditar-catalogo.ps1
-  powershell -ExecutionPolicy Bypass -File scripts/auditar-catalogo.ps1 -SourcePath data/catalogo.template.csv
   powershell -ExecutionPolicy Bypass -File scripts/auditar-catalogo.ps1 -Strict
 #>
 param(
   [string]$SourcePath = "js\products.js",
   [string]$ImagesDir = "assets\images\catalogo",
+  [string]$InputDir = "C:\Users\LINDA\Documents\Antigravity\Áurea_Fotos_Entrada",
   [switch]$Strict
 )
 
@@ -49,8 +47,9 @@ function Load-CatalogItems([string]$path) {
   $items = @()
 
   if ($ext -eq ".csv") {
-    $firstLine = Get-Content -Path $path -TotalCount 1 -Encoding UTF8
-    $delim = if ($firstLine -match ';' -and $firstLine -notmatch ',') { ';' } else { ',' }
+    $lines = Get-Content -Path $path -Encoding UTF8 | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    if ($lines.Count -lt 2) { return @() }
+    $delim = if ($lines[0] -match ';' -and $lines[0] -notmatch ',') { ';' } else { ',' }
     $rows = Import-Csv -Path $path -Delimiter $delim -Encoding UTF8
     foreach ($r in $rows) {
       $archivo = [string]$r.archivo
@@ -61,13 +60,15 @@ function Load-CatalogItems([string]$path) {
       } else { "" }
 
       $items += [PSCustomObject]@{
-        id         = $id.Trim()
-        categoria  = ([string]$r.categoria).Trim()
-        precio     = ([string]$r.precio).Trim()
-        referencia = ([string]$r.referencia).Trim()
-        archivo    = $archivo.Trim()
-        nombre     = if ($r.PSObject.Properties.Name -contains "nombre") { ([string]$r.nombre).Trim() } else { "" }
-        coleccion  = if ($r.PSObject.Properties.Name -contains "coleccion") { ([string]$r.coleccion).Trim() } else { "" }
+        id          = $id.Trim()
+        categoria   = ([string]$r.categoria).Trim()
+        precio      = ([string]$r.precio).Trim()
+        subgrupo    = if ($r.PSObject.Properties.Name -contains "subgrupo") { ([string]$r.subgrupo).Trim() } else { "" }
+        referencia  = ([string]$r.referencia).Trim()
+        archivo     = $archivo.Trim()
+        nombre      = if ($r.PSObject.Properties.Name -contains "nombre") { ([string]$r.nombre).Trim() } else { "" }
+        coleccion   = if ($r.PSObject.Properties.Name -contains "coleccion") { ([string]$r.coleccion).Trim() } else { "" }
+        codigo_lote = if ($r.PSObject.Properties.Name -contains "codigo_lote") { ([string]$r.codigo_lote).Trim() } else { "" }
       }
     }
   }
@@ -82,13 +83,15 @@ function Load-CatalogItems([string]$path) {
       } else { "" }
 
       $items += [PSCustomObject]@{
-        id         = $id.Trim()
-        categoria  = ([string]$r.categoria).Trim()
-        precio     = ([string]$r.precio).Trim()
-        referencia = ([string]$r.referencia).Trim()
-        archivo    = $archivo.Trim()
-        nombre     = if ($r.PSObject.Properties.Name -contains "nombre") { ([string]$r.nombre).Trim() } else { "" }
-        coleccion  = if ($r.PSObject.Properties.Name -contains "coleccion") { ([string]$r.coleccion).Trim() } else { "" }
+        id          = $id.Trim()
+        categoria   = ([string]$r.categoria).Trim()
+        precio      = ([string]$r.precio).Trim()
+        subgrupo    = if ($r.PSObject.Properties.Name -contains "subgrupo") { ([string]$r.subgrupo).Trim() } else { "" }
+        referencia  = ([string]$r.referencia).Trim()
+        archivo     = $archivo.Trim()
+        nombre      = if ($r.PSObject.Properties.Name -contains "nombre") { ([string]$r.nombre).Trim() } else { "" }
+        coleccion   = if ($r.PSObject.Properties.Name -contains "coleccion") { ([string]$r.coleccion).Trim() } else { "" }
+        codigo_lote = if ($r.PSObject.Properties.Name -contains "codigo_lote") { ([string]$r.codigo_lote).Trim() } else { "" }
       }
     }
   }
@@ -98,7 +101,9 @@ function Load-CatalogItems([string]$path) {
     if (-not $arrayMatch.Success) {
       throw "No se pudo localizar 'productos = [...];' en $path"
     }
-    $objMatches = [regex]::Matches($arrayMatch.Groups['body'].Value, '\{[^{}]+\}')
+    $body = $arrayMatch.Groups['body'].Value.Trim()
+    if ([string]::IsNullOrWhiteSpace($body)) { return @() }
+    $objMatches = [regex]::Matches($body, '\{[^{}]+\}')
     foreach ($m in $objMatches) {
       $objText = $m.Value
       $getField = {
@@ -121,13 +126,15 @@ function Load-CatalogItems([string]$path) {
         $referencia = & $getField "variante"
       }
       $items += [PSCustomObject]@{
-        id         = $id
-        categoria  = & $getField "categoria"
-        precio     = & $getField "precio"
-        referencia = $referencia
-        archivo    = $archivo
-        nombre     = & $getField "nombre"
-        coleccion  = & $getField "coleccion"
+        id          = $id
+        categoria   = & $getField "categoria"
+        precio      = & $getField "precio"
+        subgrupo    = & $getField "subgrupo"
+        referencia  = $referencia
+        archivo     = $archivo
+        nombre      = & $getField "nombre"
+        coleccion   = & $getField "coleccion"
+        codigo_lote = & $getField "codigo_lote"
       }
     }
   }
@@ -139,44 +146,61 @@ function Load-CatalogItems([string]$path) {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  AUDITORÍA DE CATÁLOGO — ÁUREA ACCESORIOS" -ForegroundColor Cyan
+Write-Host "  AUDITORÍA DE CATÁLOGO - ÁUREA ACCESORIOS" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "Fuente   : $SourcePath"
 Write-Host "Imágenes : $ImagesDir"
+Write-Host "Entrada  : $InputDir"
 Write-Host ""
 
-$items = Load-CatalogItems -path $SourcePath
+$items = @(Load-CatalogItems -path $SourcePath)
 $hasErrors = $false
 
-# 1. Leer archivos existentes en la carpeta de imágenes
+# 1. Imágenes existentes en assets/images/catalogo/
 $diskImages = @()
 if (Test-Path $ImagesDir) {
-  $diskImages = Get-ChildItem -File -Path $ImagesDir | Where-Object {
+  $diskImages = @(Get-ChildItem -File -Path $ImagesDir | Where-Object {
     $imageExtensions -contains $_.Extension.ToLowerInvariant()
-  } | Select-Object -ExpandProperty Name
+  } | Select-Object -ExpandProperty Name)
 } else {
-  Write-Host "[ALERTA] La carpeta de imágenes no existe: $ImagesDir" -ForegroundColor Yellow
-  $hasErrors = $true
+  Write-Host "[INFO] Carpeta de imágenes no existe aún: $ImagesDir" -ForegroundColor Yellow
 }
 
-# 2. Resumen por categoría y grupos de precio
+# 2. Estado de carpetas de entrada en Áurea_Fotos_Entrada (no bloqueante)
+$inputImageCount = 0
+$inputSubfolders = @()
+if (Test-Path $InputDir) {
+  $inputSubfolders = @(Get-ChildItem -Directory -Recurse -Path $InputDir)
+  $inputImageCount = @(Get-ChildItem -File -Recurse -Path $InputDir | Where-Object {
+    $imageExtensions -contains $_.Extension.ToLowerInvariant()
+  }).Count
+}
+
 Write-Host "1) RESUMEN GENERAL" -ForegroundColor White
-Write-Host "   Total de piezas        : $($items.Count)"
-$catGroups = $items | Group-Object categoria | Sort-Object Name
-Write-Host "   Categorías detectadas  : $($catGroups.Count)"
-Write-Host "   Imágenes en disco      : $($diskImages.Count)"
-Write-Host ""
-foreach ($cg in $catGroups) {
-  $priceSummary = $cg.Group | Group-Object { Normalize-PriceKey $_.precio } | Sort-Object {
-    if ($_.Name -eq "0.00") { [double]::MaxValue }
-    elseif ($_.Name.StartsWith("INVALID:")) { [double]::MaxValue - 1 }
-    else { [double]::Parse($_.Name, [System.Globalization.CultureInfo]::InvariantCulture) }
-  } | ForEach-Object {
-    $lbl = if ($_.Name -eq "0.00") { "Consultar" } elseif ($_.Name.StartsWith("INVALID:")) { $_.Name } else { "`$$($_.Name)" }
-    "${lbl}: $($_.Count)"
+Write-Host "   Piezas activas en fuente : $($items.Count)"
+Write-Host "   Imágenes en catalogo/    : $($diskImages.Count)"
+Write-Host "   Carpetas en entrada      : $($inputSubfolders.Count) ($inputImageCount fotos por importar)"
+if ($items.Count -eq 0) {
+  Write-Host "   Estado                   : Modo inicial limpio (0 piezas activas, sin legado)." -ForegroundColor Green
+} else {
+  $catGroups = $items | Group-Object categoria | Sort-Object Name
+  Write-Host "   Categorías con piezas    : $($catGroups.Count)"
+  foreach ($cg in $catGroups) {
+    $priceSummary = $cg.Group | Group-Object {
+      $pk = Normalize-PriceKey $_.precio
+      if ($_.subgrupo) { "$($_.subgrupo)|$pk" } else { $pk }
+    } | ForEach-Object {
+      $parts = $_.Name -split '\|'
+      if ($parts.Count -eq 2) {
+        $lbl = if ($parts[1] -eq "0.00") { $parts[0] } else { "$($parts[0]) `$$($parts[1])" }
+      } else {
+        $lbl = if ($_.Name -eq "0.00") { "Consultar" } elseif ($_.Name.StartsWith("INVALID:")) { $_.Name } else { "`$$($_.Name)" }
+      }
+      "${lbl}: $($_.Count)"
+    }
+    $unit = if ($cg.Count -eq 1) { "pza " } else { "pzas" }
+    Write-Host ("   - {0,-12} ({1,3} {2}) | {3}" -f $cg.Name, $cg.Count, $unit, ($priceSummary -join ", "))
   }
-  $unit = if ($cg.Count -eq 1) { "pza " } else { "pzas" }
-  Write-Host ("   - {0,-12} ({1,3} {2}) | {3}" -f $cg.Name, $cg.Count, $unit, ($priceSummary -join ", "))
 }
 Write-Host ""
 
@@ -191,19 +215,19 @@ foreach ($it in $items) {
 }
 Write-Host "2) FOTOS FALTANTES ($($missingPhotos.Count))" -ForegroundColor $(if ($missingPhotos.Count -gt 0) { "Yellow" } else { "Green" })
 if ($missingPhotos.Count -eq 0) {
-  Write-Host "   OK: todas las piezas tienen su imagen correspondiente en disco." -ForegroundColor Green
+  Write-Host "   OK: sin fotos faltantes." -ForegroundColor Green
 } else {
   $missingPhotos | ForEach-Object { Write-Host "   - $_" }
   $hasErrors = $true
 }
 Write-Host ""
 
-# 4. Duplicados (id, archivo, referencia por grupo categoria + precio)
-$dupIds = $items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.id) } | Group-Object id | Where-Object { $_.Count -gt 1 }
-$dupFiles = $items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.archivo) } | Group-Object { $_.archivo.ToLowerInvariant() } | Where-Object { $_.Count -gt 1 }
-$dupRefs = $items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.referencia) } | Group-Object { "$($_.categoria)|$(Normalize-PriceKey $_.precio)|$($_.referencia.ToLowerInvariant())" } | Where-Object { $_.Count -gt 1 }
+# 4. Duplicados
+$dupIds = @($items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.id) } | Group-Object id | Where-Object { $_.Count -gt 1 })
+$dupFiles = @($items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.archivo) } | Group-Object { $_.archivo.ToLowerInvariant() } | Where-Object { $_.Count -gt 1 })
+$dupRefs = @($items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.referencia) } | Group-Object { "$($_.categoria)|$($_.subgrupo.ToLowerInvariant())|$(Normalize-PriceKey $_.precio)|$($_.referencia.ToLowerInvariant())" } | Where-Object { $_.Count -gt 1 })
 
-$totalDups = @($dupIds).Count + @($dupFiles).Count + @($dupRefs).Count
+$totalDups = $dupIds.Count + $dupFiles.Count + $dupRefs.Count
 Write-Host "3) DUPLICADOS ($totalDups)" -ForegroundColor $(if ($totalDups -gt 0) { "Red" } else { "Green" })
 if ($totalDups -eq 0) {
   Write-Host "   OK: sin IDs, archivos ni referencias duplicadas." -ForegroundColor Green
@@ -216,37 +240,36 @@ if ($totalDups -eq 0) {
 Write-Host ""
 
 # 5. Archivos sin asignar en assets/images/catalogo/
-$referencedFiles = $items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.archivo) } | ForEach-Object { $_.archivo.ToLowerInvariant() } | Sort-Object -Unique
-$unassigned = $diskImages | Where-Object { $referencedFiles -notcontains $_.ToLowerInvariant() }
+$referencedFiles = @($items | Where-Object { -not [string]::IsNullOrWhiteSpace($_.archivo) } | ForEach-Object { $_.archivo.ToLowerInvariant() } | Sort-Object -Unique)
+$unassigned = @($diskImages | Where-Object { $referencedFiles -notcontains $_.ToLowerInvariant() })
 Write-Host "4) ARCHIVOS SIN ASIGNAR EN $ImagesDir ($($unassigned.Count))" -ForegroundColor $(if ($unassigned.Count -gt 0) { "Yellow" } else { "Green" })
 if ($unassigned.Count -eq 0) {
   Write-Host "   OK: no hay imágenes sueltas sin referencia en el catálogo." -ForegroundColor Green
 } else {
   $unassigned | ForEach-Object { Write-Host "   - $_" }
-  $hasErrors = $true
 }
 Write-Host ""
 
 # 6. Validaciones de nomenclatura y datos
-$invalidCats = $items | Where-Object { $validCategories -notcontains $_.categoria }
-$emptyPrices = $items | Where-Object { (Normalize-PriceKey $_.precio) -eq "0.00" }
-$invalidPrices = $items | Where-Object { (Normalize-PriceKey $_.precio).StartsWith("INVALID:") }
-$prodTraces = $items | Where-Object { $_.id -cmatch '^PROD' -or $_.nombre -cmatch '^PROD' -or $_.referencia -cmatch '^PROD' -or $_.archivo -match '(?i)^prod' }
+$invalidCats = @($items | Where-Object { $validCategories -notcontains $_.categoria })
+$emptyPrices = @($items | Where-Object { (Normalize-PriceKey $_.precio) -eq "0.00" -and [string]::IsNullOrWhiteSpace($_.subgrupo) })
+$invalidPrices = @($items | Where-Object { (Normalize-PriceKey $_.precio).StartsWith("INVALID:") })
+$prodTraces = @($items | Where-Object { $_.id -cmatch '^PROD' -or $_.nombre -cmatch '^PROD' -or $_.referencia -cmatch '^PROD' -or $_.archivo -match '(?i)^prod' })
 
 Write-Host "5) VALIDACIONES ADICIONALES" -ForegroundColor White
-Write-Host "   Categorías inválidas : $(@($invalidCats).Count)"
+Write-Host "   Categorías inválidas  : $($invalidCats.Count)"
 foreach ($x in $invalidCats) { Write-Host "     - $($x.archivo): '$($x.categoria)'" -ForegroundColor Red; $hasErrors = $true }
-Write-Host "   Precios inválidos    : $(@($invalidPrices).Count)"
+Write-Host "   Precios inválidos     : $($invalidPrices.Count)"
 foreach ($x in $invalidPrices) { Write-Host "     - $($x.archivo): '$($x.precio)'" -ForegroundColor Red; $hasErrors = $true }
-Write-Host "   Sin precio (Consultar): $(@($emptyPrices).Count)"
+Write-Host "   Sin precio (Consultar): $($emptyPrices.Count)"
 foreach ($x in $emptyPrices) { Write-Host "     - $($x.archivo) ($($x.categoria) | $($x.referencia))" -ForegroundColor Yellow }
-Write-Host "   Rastros 'PROD...'    : $(@($prodTraces).Count)"
+Write-Host "   Rastros 'PROD...'     : $($prodTraces.Count)"
 foreach ($x in $prodTraces) { Write-Host "     - $($x.id) / $($x.archivo)" -ForegroundColor Red; $hasErrors = $true }
 Write-Host ""
 
 if ($hasErrors) {
-  Write-Host "Resultado: se encontraron pendientes antes del commit." -ForegroundColor Yellow
+  Write-Host "Resultado: se encontraron errores que requieren atención antes del commit." -ForegroundColor Yellow
   if ($Strict) { exit 1 }
 } else {
-  Write-Host "Resultado: catálogo limpio y listo para commit." -ForegroundColor Green
+  Write-Host "Resultado: auditoría limpia y tolerante a carpetas vacías (lista para commit)." -ForegroundColor Green
 }
