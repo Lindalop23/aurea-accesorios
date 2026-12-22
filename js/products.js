@@ -350,7 +350,7 @@ function agruparCatalogoPorCategoriaYPrecio(lista) {
         key: groupKey,
         subgrupo,
         precioNum: priceNum,
-        precioLabel,
+        precioLabel: priceLabel,
         groupLabel,
         items: []
       });
