@@ -42,6 +42,8 @@ function Normalize-CategoryName([string]$rawCat) {
   $s = Normalize-Slug $rawCat
   switch -Regex ($s) {
     '^reloj'      { return "Relojes" }
+    '^termo'      { return "Termos" }
+    '^vaso'       { return "Termos" }
     '^mo?e?neder' { return "Monederos" }
     '^anillo'     { return "Anillos" }
     '^brazalete'  { return "Brazaletes" }
@@ -57,7 +59,7 @@ function Parse-Subfolder([string]$catName, [string]$folderName) {
   $trimmed = $folderName.Trim()
   # Si el nombre contiene un precio numérico al final o es solo un número (ej: 3.5, Anillos3.5, Moenederos25, Cadenas8.5)
   $priceMatch = [regex]::Match($trimmed, '(\d+(?:[.,]\d+)?)\s*$')
-  if ($priceMatch.Success -and ($trimmed -match '^\d+(?:[.,]\d+)?$' -or $trimmed -match '^(?i)(anillos?|brazaletes?|cadenas?|lentes?|mo?e?nederos?|pulseras?|reloj(?:es)?|zarcillos?)\s*\d+(?:[.,]\d+)?$')) {
+  if ($priceMatch.Success -and ($trimmed -match '^\d+(?:[.,]\d+)?$' -or $trimmed -match '^(?i)(anillos?|brazaletes?|cadenas?|lentes?|mo?e?nederos?|pulseras?|reloj(?:es)?|termos?|vasos?|zarcillos?)\s*\d+(?:[.,]\d+)?$')) {
     return [PSCustomObject]@{
       precio   = $priceMatch.Groups[1].Value.Replace('.', ',')
       subgrupo = ""

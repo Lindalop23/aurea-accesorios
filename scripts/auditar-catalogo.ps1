@@ -24,7 +24,7 @@ $ErrorActionPreference = "Stop"
 
 $validCategories = @(
   "Anillos", "Brazaletes", "Cadenas", "Lentes",
-  "Monederos", "Pulseras", "Relojes", "Zarcillos"
+  "Monederos", "Pulseras", "Relojes", "Termos", "Zarcillos"
 )
 $deprecatedCategoriesPattern = '(?i)^(vintage|juegos?)$'
 $imageExtensions = @(".jpg", ".jpeg", ".png", ".webp")

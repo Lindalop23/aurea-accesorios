@@ -51,7 +51,7 @@ El proyecto cuenta con la paleta de colores personalizada configurada en Tailwin
    - Botón Call-to-Action (CTA): *"Ver Catálogo"*.
 
 3. **Compra por Categoría:**
-   - Cuadrícula con tarjetas visuales minimalistas para las 8 categorías actuales:
+   - Cuadrícula con tarjetas visuales minimalistas para las 9 categorías actuales:
      - Anillos
      - Brazaletes
      - Cadenas
@@ -59,6 +59,7 @@ El proyecto cuenta con la paleta de colores personalizada configurada en Tailwin
      - Monederos
      - Pulseras
      - Relojes
+     - Termos
      - Zarcillos
    - Al pulsar cualquier categoría, filtra automáticamente el catálogo y realiza un scroll suave hacia él.
 

@@ -19,9 +19,10 @@
           "Monederos",
           "Pulseras",
           "Relojes",
+          "Termos",
           "Zarcillos"
         ],
-        "description": "Una de las 8 categorías activas del catálogo."
+        "description": "Una de las 9 categorías activas del catálogo."
       },
       "precio": {
         "type": ["string", "number"],

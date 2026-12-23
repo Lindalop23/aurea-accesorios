@@ -45,7 +45,7 @@ const CATALOGO_CONFIG = {
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-// Catálogo activo importado desde Áurea_Fotos_Entrada (163 piezas: 8 categorías completas)
+// Catálogo activo importado desde Áurea_Fotos_Entrada (166 piezas: 9 categorías completas)
 let productos = [
   // --- ANILLOS ($3.5) ---
   { id: "anillos-3-5-1", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "anillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-1.jpg" },
@@ -202,6 +202,11 @@ let productos = [
   { id: "relojes-15-4", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 4", archivo: "relojes-15-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-4.jpeg" },
   { id: "relojes-15-5", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 5", archivo: "relojes-15-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-5.jpeg" },
 
+  // --- TERMOS (Consultar) ---
+  { id: "termos-cot-1", categoria: "Termos", precio: "", subgrupo: "", referencia: "Ref. 1", archivo: "termos-cot-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-1.jpg" },
+  { id: "termos-cot-2", categoria: "Termos", precio: "", subgrupo: "", referencia: "Ref. 2", archivo: "termos-cot-2.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-2.jpg" },
+  { id: "termos-cot-3", categoria: "Termos", precio: "", subgrupo: "", referencia: "Ref. 3", archivo: "termos-cot-3.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-3.jpg" },
+
   // --- ZARCILLOS - EARCUFF ---
   { id: "zarcillos-earcuff-1", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 1", archivo: "zarcillos-earcuff-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-1.jpeg" },
   { id: "zarcillos-earcuff-2", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 2", archivo: "zarcillos-earcuff-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-2.jpeg" },
@@ -255,39 +260,43 @@ let productos = [
   { id: "zarcillos-8-9", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 9", archivo: "zarcillos-8-9.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-9.jpeg" }
 ];
 
-// Metadatos decorativos y de presentación para cada categoría detectada en el inventario
+// Metadatos decorativos y de presentación para las 9 categorías oficiales (orden alfabético A-Z)
 const CATEGORIAS_METADATA = {
-  "Zarcillos": {
-    descripcion: "Destellos sutiles y elegantes para tu rostro",
-    imagenFallback: "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=800&auto=format&fit=crop"
-  },
   "Anillos": {
     descripcion: "Sellos de elegancia, pureza y armonía",
     imagenFallback: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop"
-  },
-  "Pulseras": {
-    descripcion: "Detalles que armonizan tu energía diaria",
-    imagenFallback: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=800&auto=format&fit=crop"
   },
   "Brazaletes": {
     descripcion: "Presencia distinguida y resplandor en cada muñeca",
     imagenFallback: "https://images.unsplash.com/photo-1611591475152-473523dd66c8?q=80&w=800&auto=format&fit=crop"
   },
+  "Cadenas": {
+    descripcion: "Eslabones de brillo infinito y sofisticación",
+    imagenFallback: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop"
+  },
   "Lentes": {
     descripcion: "Mirada audaz con protección y acabados refinados",
     imagenFallback: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop"
   },
-  "Cadenas": {
-    descripcion: "Eslabones de brillo infinito y sofisticación",
-    imagenFallback: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop"
+  "Monederos": {
+    descripcion: "Practicidad y lujo para llevar contigo",
+    imagenFallback: "https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=800&auto=format&fit=crop"
+  },
+  "Pulseras": {
+    descripcion: "Detalles que armonizan tu energía diaria",
+    imagenFallback: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=800&auto=format&fit=crop"
   },
   "Relojes": {
     descripcion: "Precisión y porte que marcan tus mejores momentos",
     imagenFallback: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop"
   },
-  "Monederos": {
-    descripcion: "Practicidad y lujo para llevar contigo",
-    imagenFallback: "https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=800&auto=format&fit=crop"
+  "Termos": {
+    descripcion: "Vasos vineros y termos con estilo para tus momentos favoritos",
+    imagenFallback: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=800&auto=format&fit=crop"
+  },
+  "Zarcillos": {
+    descripcion: "Destellos sutiles y elegantes para tu rostro",
+    imagenFallback: "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=800&auto=format&fit=crop"
   }
 };
 
@@ -317,7 +326,7 @@ const COLECCIONES_DATA = [
 ];
 
 // Helper: Extraer lista única de categorías en orden alfabético (A-Z).
-// Mantiene siempre visibles las 8 categorías oficiales de CATEGORIAS_METADATA (grid 2x4).
+// Mantiene siempre visibles las 9 categorías oficiales de CATEGORIAS_METADATA (grid 3x3).
 function obtenerCategoriasUnicas() {
   const cats = [];
   if (typeof CATEGORIAS_METADATA !== 'undefined') {
