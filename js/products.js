@@ -45,7 +45,7 @@ const CATALOGO_CONFIG = {
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-// Catálogo activo importado desde Áurea_Fotos_Entrada (153 piezas: Anillos, Brazaletes, Cadenas, Lentes, Pulseras, Relojes, Zarcillos)
+// Catálogo activo importado desde Áurea_Fotos_Entrada (163 piezas: 8 categorías completas)
 let productos = [
   // --- ANILLOS ($3.5) ---
   { id: "anillos-3-5-1", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "anillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-1.jpg" },
@@ -131,6 +131,22 @@ let productos = [
   // --- LENTES ($18.5) ---
   { id: "lentes-18-5-1", categoria: "Lentes", precio: "18,5", subgrupo: "", referencia: "Ref. 1", archivo: "lentes-18-5-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-18-5-1.jpeg" },
   { id: "lentes-18-5-2", categoria: "Lentes", precio: "18,5", subgrupo: "", referencia: "Ref. 2", archivo: "lentes-18-5-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-18-5-2.jpeg" },
+
+  // --- MONEDEROS ($25) ---
+  { id: "monederos-25-1", categoria: "Monederos", precio: "25", subgrupo: "", referencia: "Ref. 1", archivo: "monederos-25-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-25-1.jpeg" },
+  { id: "monederos-25-2", categoria: "Monederos", precio: "25", subgrupo: "", referencia: "Ref. 2", archivo: "monederos-25-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-25-2.jpeg" },
+
+  // --- MONEDEROS ($30) ---
+  { id: "monederos-30-1", categoria: "Monederos", precio: "30", subgrupo: "", referencia: "Ref. 1", archivo: "monederos-30-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-30-1.jpeg" },
+  { id: "monederos-30-2", categoria: "Monederos", precio: "30", subgrupo: "", referencia: "Ref. 2", archivo: "monederos-30-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-30-2.jpeg" },
+  { id: "monederos-30-3", categoria: "Monederos", precio: "30", subgrupo: "", referencia: "Ref. 3", archivo: "monederos-30-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-30-3.jpeg" },
+  { id: "monederos-30-4", categoria: "Monederos", precio: "30", subgrupo: "", referencia: "Ref. 4", archivo: "monederos-30-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-30-4.jpeg" },
+
+  // --- MONEDEROS ($35) ---
+  { id: "monederos-35-1", categoria: "Monederos", precio: "35", subgrupo: "", referencia: "Ref. 1", archivo: "monederos-35-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-35-1.jpeg" },
+  { id: "monederos-35-2", categoria: "Monederos", precio: "35", subgrupo: "", referencia: "Ref. 2", archivo: "monederos-35-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-35-2.jpeg" },
+  { id: "monederos-35-3", categoria: "Monederos", precio: "35", subgrupo: "", referencia: "Ref. 3", archivo: "monederos-35-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-35-3.jpeg" },
+  { id: "monederos-35-4", categoria: "Monederos", precio: "35", subgrupo: "", referencia: "Ref. 4", archivo: "monederos-35-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/monederos-35-4.jpeg" },
 
   // --- PULSERAS ($5) ---
   { id: "pulseras-5-1", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 1", archivo: "pulseras-5-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-1.jpeg" },
