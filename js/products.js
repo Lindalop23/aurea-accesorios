@@ -261,42 +261,43 @@ let productos = [
 ];
 
 // Metadatos decorativos y de presentación para las 9 categorías oficiales (orden alfabético A-Z)
+// Portadas asignadas con imágenes reales existentes en assets/images/catalogo/
 const CATEGORIAS_METADATA = {
   "Anillos": {
     descripcion: "Sellos de elegancia, pureza y armonía",
-    imagenFallback: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/anillos-5-1.jpg"
   },
   "Brazaletes": {
     descripcion: "Presencia distinguida y resplandor en cada muñeca",
-    imagenFallback: "https://images.unsplash.com/photo-1611591475152-473523dd66c8?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/brazaletes-cot-1.jpeg"
   },
   "Cadenas": {
     descripcion: "Eslabones de brillo infinito y sofisticación",
-    imagenFallback: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/cadenas-8-5-6.jpeg"
   },
   "Lentes": {
     descripcion: "Mirada audaz con protección y acabados refinados",
-    imagenFallback: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/lentes-10-1.jpeg"
   },
   "Monederos": {
     descripcion: "Practicidad y lujo para llevar contigo",
-    imagenFallback: "https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/monederos-30-1.jpeg"
   },
   "Pulseras": {
     descripcion: "Detalles que armonizan tu energía diaria",
-    imagenFallback: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/pulseras-5-1.jpeg"
   },
   "Relojes": {
     descripcion: "Precisión y porte que marcan tus mejores momentos",
-    imagenFallback: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/relojes-10-1.jpeg"
   },
   "Termos": {
     descripcion: "Vasos vineros y termos con estilo para tus momentos favoritos",
-    imagenFallback: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/termos-cot-3.jpg"
   },
   "Zarcillos": {
     descripcion: "Destellos sutiles y elegantes para tu rostro",
-    imagenFallback: "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=800&auto=format&fit=crop"
+    imagenFallback: "./assets/images/catalogo/zarcillos-7-1.jpeg"
   }
 };
 
@@ -306,21 +307,21 @@ const COLECCIONES_DATA = [
     tag: "amor-y-amistad",
     nombre: "Amor y Amistad",
     subtitulo: "Vínculos áureos e inquebrantables",
-    imagen: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=800&auto=format&fit=crop",
+    imagen: "./assets/images/colecciones/amor-y-amistad.jpg",
     descripcion: "Accesorios ideales para compartir complicidad, cariño y momentos compartidos."
   },
   {
     tag: "diciembre",
     nombre: "Colección Diciembre",
     subtitulo: "Brillo de prosperidad y año nuevo",
-    imagen: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop",
+    imagen: "./assets/images/colecciones/diciembre.jpg",
     descripcion: "Destellos radiantes y elegantes para recibir la abundancia de un nuevo ciclo."
   },
   {
     tag: "dia-de-las-madres",
     nombre: "Día de las Madres",
     subtitulo: "Amor eterno y gratitud celestial",
-    imagen: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=800&auto=format&fit=crop",
+    imagen: "./assets/images/colecciones/dia-de-las-madres.jpg",
     descripcion: "Detalles escogidos para homenajear a la mujer más valiosa de nuestras vidas."
   }
 ];
