@@ -76,15 +76,15 @@ let productos = [
   { id: "anillos-5-12", categoria: "Anillos", precio: "5", subgrupo: "", referencia: "Ref. 12", archivo: "anillos-5-12.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-5-12.jpg" },
   { id: "anillos-5-13", categoria: "Anillos", precio: "5", subgrupo: "", referencia: "Ref. 13", archivo: "anillos-5-13.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-5-13.jpg" },
 
-  // --- BRAZALETES (Consultar) ---
-  { id: "brazaletes-cot-1", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 1", archivo: "brazaletes-cot-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-1.jpeg" },
-  { id: "brazaletes-cot-2", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 2", archivo: "brazaletes-cot-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-2.jpeg" },
-  { id: "brazaletes-cot-3", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 3", archivo: "brazaletes-cot-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-3.jpeg" },
-  { id: "brazaletes-cot-4", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 4", archivo: "brazaletes-cot-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-4.jpeg" },
-  { id: "brazaletes-cot-5", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 5", archivo: "brazaletes-cot-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-5.jpeg" },
-  { id: "brazaletes-cot-6", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 6", archivo: "brazaletes-cot-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-6.jpeg" },
-  { id: "brazaletes-cot-7", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 7", archivo: "brazaletes-cot-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-7.jpg" },
-  { id: "brazaletes-cot-8", categoria: "Brazaletes", precio: "", subgrupo: "", referencia: "Ref. 8", archivo: "brazaletes-cot-8.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-8.jpg" },
+  // --- BRAZALETES ($10) ---
+  { id: "brazaletes-cot-1", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 1", archivo: "brazaletes-cot-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-1.jpeg" },
+  { id: "brazaletes-cot-2", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 2", archivo: "brazaletes-cot-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-2.jpeg" },
+  { id: "brazaletes-cot-3", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 3", archivo: "brazaletes-cot-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-3.jpeg" },
+  { id: "brazaletes-cot-4", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 4", archivo: "brazaletes-cot-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-4.jpeg" },
+  { id: "brazaletes-cot-5", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 5", archivo: "brazaletes-cot-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-5.jpeg" },
+  { id: "brazaletes-cot-6", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 6", archivo: "brazaletes-cot-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-6.jpeg" },
+  { id: "brazaletes-cot-7", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 7", archivo: "brazaletes-cot-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-7.jpg" },
+  { id: "brazaletes-cot-8", categoria: "Brazaletes", precio: "10", subgrupo: "", referencia: "Ref. 8", archivo: "brazaletes-cot-8.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/brazaletes-cot-8.jpg" },
 
   // --- CADENAS ($7) ---
   { id: "cadenas-7-1", categoria: "Cadenas", precio: "7", subgrupo: "", referencia: "Ref. 1", archivo: "cadenas-7-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-7-1.jpg" },
@@ -118,9 +118,9 @@ let productos = [
   { id: "cadenas-8-5-14", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 14", archivo: "cadenas-8-5-14.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-14.jpeg" },
   { id: "cadenas-8-5-15", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 15", archivo: "cadenas-8-5-15.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-15.jpeg" },
 
-  // --- CADENAS - ROSARIOS ---
-  { id: "cadenas-rosarios-1", categoria: "Cadenas", precio: "", subgrupo: "Rosarios", referencia: "Ref. 1", archivo: "cadenas-rosarios-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-1.jpeg" },
-  { id: "cadenas-rosarios-2", categoria: "Cadenas", precio: "", subgrupo: "Rosarios", referencia: "Ref. 2", archivo: "cadenas-rosarios-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-2.jpeg" },
+  // --- CADENAS - ROSARIOS ($15) ---
+  { id: "cadenas-rosarios-1", categoria: "Cadenas", precio: "15", subgrupo: "Rosarios", referencia: "Ref. 1", archivo: "cadenas-rosarios-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-1.jpeg" },
+  { id: "cadenas-rosarios-2", categoria: "Cadenas", precio: "15", subgrupo: "Rosarios", referencia: "Ref. 2", archivo: "cadenas-rosarios-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-2.jpeg" },
 
   // --- LENTES ($10) ---
   { id: "lentes-10-1", categoria: "Lentes", precio: "10", subgrupo: "", referencia: "Ref. 1", archivo: "lentes-10-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-10-1.jpeg" },
@@ -202,19 +202,19 @@ let productos = [
   { id: "relojes-15-4", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 4", archivo: "relojes-15-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-4.jpeg" },
   { id: "relojes-15-5", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 5", archivo: "relojes-15-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-5.jpeg" },
 
-  // --- TERMOS (Consultar) ---
-  { id: "termos-cot-1", categoria: "Termos", precio: "", subgrupo: "", referencia: "Ref. 1", archivo: "termos-cot-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-1.jpg" },
-  { id: "termos-cot-2", categoria: "Termos", precio: "", subgrupo: "", referencia: "Ref. 2", archivo: "termos-cot-2.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-2.jpg" },
-  { id: "termos-cot-3", categoria: "Termos", precio: "", subgrupo: "", referencia: "Ref. 3", archivo: "termos-cot-3.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-3.jpg" },
+  // --- TERMOS ($8) ---
+  { id: "termos-cot-1", categoria: "Termos", precio: "8", subgrupo: "", referencia: "Ref. 1", archivo: "termos-cot-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-1.jpg" },
+  { id: "termos-cot-2", categoria: "Termos", precio: "8", subgrupo: "", referencia: "Ref. 2", archivo: "termos-cot-2.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-2.jpg" },
+  { id: "termos-cot-3", categoria: "Termos", precio: "8", subgrupo: "", referencia: "Ref. 3", archivo: "termos-cot-3.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/termos-cot-3.jpg" },
 
-  // --- ZARCILLOS - EARCUFF ---
-  { id: "zarcillos-earcuff-1", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 1", archivo: "zarcillos-earcuff-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-1.jpeg" },
-  { id: "zarcillos-earcuff-2", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 2", archivo: "zarcillos-earcuff-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-2.jpeg" },
-  { id: "zarcillos-earcuff-3", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 3", archivo: "zarcillos-earcuff-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-3.jpeg" },
-  { id: "zarcillos-earcuff-4", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 4", archivo: "zarcillos-earcuff-4.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-4.jpg" },
-  { id: "zarcillos-earcuff-5", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 5", archivo: "zarcillos-earcuff-5.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-5.jpg" },
-  { id: "zarcillos-earcuff-6", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 6", archivo: "zarcillos-earcuff-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-6.jpg" },
-  { id: "zarcillos-earcuff-7", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 7", archivo: "zarcillos-earcuff-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-7.jpg" },
+  // --- ZARCILLOS - EARCUFF ($5) ---
+  { id: "zarcillos-earcuff-1", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 1", archivo: "zarcillos-earcuff-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-1.jpeg" },
+  { id: "zarcillos-earcuff-2", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 2", archivo: "zarcillos-earcuff-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-2.jpeg" },
+  { id: "zarcillos-earcuff-3", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 3", archivo: "zarcillos-earcuff-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-3.jpeg" },
+  { id: "zarcillos-earcuff-4", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 4", archivo: "zarcillos-earcuff-4.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-4.jpg" },
+  { id: "zarcillos-earcuff-5", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 5", archivo: "zarcillos-earcuff-5.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-5.jpg" },
+  { id: "zarcillos-earcuff-6", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 6", archivo: "zarcillos-earcuff-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-6.jpg" },
+  { id: "zarcillos-earcuff-7", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 7", archivo: "zarcillos-earcuff-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-7.jpg" },
 
   // --- ZARCILLOS ($3.5) ---
   { id: "zarcillos-3-5-1", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "zarcillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-1.jpg" },
