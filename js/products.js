@@ -45,7 +45,7 @@ const CATALOGO_CONFIG = {
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-// Catálogo activo importado desde Áurea_Fotos_Entrada (61 piezas: Anillos, Brazaletes, Cadenas)
+// Catálogo activo importado desde Áurea_Fotos_Entrada (153 piezas: Anillos, Brazaletes, Cadenas, Lentes, Pulseras, Relojes, Zarcillos)
 let productos = [
   // --- ANILLOS ($3.5) ---
   { id: "anillos-3-5-1", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "anillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-1.jpg" },
@@ -120,7 +120,123 @@ let productos = [
 
   // --- CADENAS - ROSARIOS ---
   { id: "cadenas-rosarios-1", categoria: "Cadenas", precio: "", subgrupo: "Rosarios", referencia: "Ref. 1", archivo: "cadenas-rosarios-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-1.jpeg" },
-  { id: "cadenas-rosarios-2", categoria: "Cadenas", precio: "", subgrupo: "Rosarios", referencia: "Ref. 2", archivo: "cadenas-rosarios-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-2.jpeg" }
+  { id: "cadenas-rosarios-2", categoria: "Cadenas", precio: "", subgrupo: "Rosarios", referencia: "Ref. 2", archivo: "cadenas-rosarios-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-2.jpeg" },
+
+  // --- LENTES ($10) ---
+  { id: "lentes-10-1", categoria: "Lentes", precio: "10", subgrupo: "", referencia: "Ref. 1", archivo: "lentes-10-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-10-1.jpeg" },
+  { id: "lentes-10-2", categoria: "Lentes", precio: "10", subgrupo: "", referencia: "Ref. 2", archivo: "lentes-10-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-10-2.jpeg" },
+  { id: "lentes-10-3", categoria: "Lentes", precio: "10", subgrupo: "", referencia: "Ref. 3", archivo: "lentes-10-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-10-3.jpeg" },
+  { id: "lentes-10-4", categoria: "Lentes", precio: "10", subgrupo: "", referencia: "Ref. 4", archivo: "lentes-10-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-10-4.jpeg" },
+
+  // --- LENTES ($18.5) ---
+  { id: "lentes-18-5-1", categoria: "Lentes", precio: "18,5", subgrupo: "", referencia: "Ref. 1", archivo: "lentes-18-5-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-18-5-1.jpeg" },
+  { id: "lentes-18-5-2", categoria: "Lentes", precio: "18,5", subgrupo: "", referencia: "Ref. 2", archivo: "lentes-18-5-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-18-5-2.jpeg" },
+
+  // --- PULSERAS ($5) ---
+  { id: "pulseras-5-1", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 1", archivo: "pulseras-5-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-1.jpeg" },
+  { id: "pulseras-5-2", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 2", archivo: "pulseras-5-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-2.jpeg" },
+  { id: "pulseras-5-3", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 3", archivo: "pulseras-5-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-3.jpeg" },
+  { id: "pulseras-5-4", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 4", archivo: "pulseras-5-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-4.jpeg" },
+  { id: "pulseras-5-5", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 5", archivo: "pulseras-5-5.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-5.jpg" },
+  { id: "pulseras-5-6", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 6", archivo: "pulseras-5-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-6.jpg" },
+  { id: "pulseras-5-7", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 7", archivo: "pulseras-5-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-7.jpg" },
+  { id: "pulseras-5-8", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 8", archivo: "pulseras-5-8.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-8.jpg" },
+  { id: "pulseras-5-9", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 9", archivo: "pulseras-5-9.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-9.jpg" },
+  { id: "pulseras-5-10", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 10", archivo: "pulseras-5-10.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-10.jpg" },
+  { id: "pulseras-5-11", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 11", archivo: "pulseras-5-11.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-11.jpg" },
+  { id: "pulseras-5-12", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 12", archivo: "pulseras-5-12.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-12.jpg" },
+  { id: "pulseras-5-13", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 13", archivo: "pulseras-5-13.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-13.jpg" },
+  { id: "pulseras-5-14", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 14", archivo: "pulseras-5-14.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-14.jpg" },
+  { id: "pulseras-5-15", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 15", archivo: "pulseras-5-15.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-15.jpeg" },
+  { id: "pulseras-5-16", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 16", archivo: "pulseras-5-16.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-16.jpeg" },
+  { id: "pulseras-5-17", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 17", archivo: "pulseras-5-17.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-17.jpeg" },
+  { id: "pulseras-5-18", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 18", archivo: "pulseras-5-18.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-18.jpeg" },
+  { id: "pulseras-5-19", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 19", archivo: "pulseras-5-19.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-19.jpeg" },
+  { id: "pulseras-5-20", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 20", archivo: "pulseras-5-20.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-20.jpeg" },
+  { id: "pulseras-5-21", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 21", archivo: "pulseras-5-21.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-21.jpeg" },
+  { id: "pulseras-5-22", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 22", archivo: "pulseras-5-22.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-22.jpeg" },
+  { id: "pulseras-5-23", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 23", archivo: "pulseras-5-23.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-23.jpeg" },
+  { id: "pulseras-5-24", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 24", archivo: "pulseras-5-24.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-24.jpeg" },
+
+  // --- PULSERAS ($7) ---
+  { id: "pulseras-7-1", categoria: "Pulseras", precio: "7", subgrupo: "", referencia: "Ref. 1", archivo: "pulseras-7-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-7-1.jpeg" },
+  { id: "pulseras-7-2", categoria: "Pulseras", precio: "7", subgrupo: "", referencia: "Ref. 2", archivo: "pulseras-7-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-7-2.jpeg" },
+  { id: "pulseras-7-3", categoria: "Pulseras", precio: "7", subgrupo: "", referencia: "Ref. 3", archivo: "pulseras-7-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-7-3.jpeg" },
+  { id: "pulseras-7-4", categoria: "Pulseras", precio: "7", subgrupo: "", referencia: "Ref. 4", archivo: "pulseras-7-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-7-4.jpeg" },
+  { id: "pulseras-7-5", categoria: "Pulseras", precio: "7", subgrupo: "", referencia: "Ref. 5", archivo: "pulseras-7-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-7-5.jpeg" },
+
+  // --- PULSERAS ($8) ---
+  { id: "pulseras-8-1", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 1", archivo: "pulseras-8-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-1.jpeg" },
+  { id: "pulseras-8-2", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 2", archivo: "pulseras-8-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-2.jpeg" },
+  { id: "pulseras-8-3", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 3", archivo: "pulseras-8-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-3.jpeg" },
+  { id: "pulseras-8-4", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 4", archivo: "pulseras-8-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-4.jpeg" },
+  { id: "pulseras-8-5", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 5", archivo: "pulseras-8-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-5.jpeg" },
+  { id: "pulseras-8-6", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 6", archivo: "pulseras-8-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-6.jpeg" },
+  { id: "pulseras-8-7", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 7", archivo: "pulseras-8-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-7.jpeg" },
+
+  // --- RELOJES ($10) ---
+  { id: "relojes-10-1", categoria: "Relojes", precio: "10", subgrupo: "", referencia: "Ref. 1", archivo: "relojes-10-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-10-1.jpeg" },
+  { id: "relojes-10-2", categoria: "Relojes", precio: "10", subgrupo: "", referencia: "Ref. 2", archivo: "relojes-10-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-10-2.jpeg" },
+  { id: "relojes-10-3", categoria: "Relojes", precio: "10", subgrupo: "", referencia: "Ref. 3", archivo: "relojes-10-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-10-3.jpeg" },
+
+  // --- RELOJES ($15) ---
+  { id: "relojes-15-1", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 1", archivo: "relojes-15-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-1.jpeg" },
+  { id: "relojes-15-2", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 2", archivo: "relojes-15-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-2.jpeg" },
+  { id: "relojes-15-3", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 3", archivo: "relojes-15-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-3.jpeg" },
+  { id: "relojes-15-4", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 4", archivo: "relojes-15-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-4.jpeg" },
+  { id: "relojes-15-5", categoria: "Relojes", precio: "15", subgrupo: "", referencia: "Ref. 5", archivo: "relojes-15-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-15-5.jpeg" },
+
+  // --- ZARCILLOS - EARCUFF ---
+  { id: "zarcillos-earcuff-1", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 1", archivo: "zarcillos-earcuff-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-1.jpeg" },
+  { id: "zarcillos-earcuff-2", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 2", archivo: "zarcillos-earcuff-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-2.jpeg" },
+  { id: "zarcillos-earcuff-3", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 3", archivo: "zarcillos-earcuff-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-3.jpeg" },
+  { id: "zarcillos-earcuff-4", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 4", archivo: "zarcillos-earcuff-4.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-4.jpg" },
+  { id: "zarcillos-earcuff-5", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 5", archivo: "zarcillos-earcuff-5.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-5.jpg" },
+  { id: "zarcillos-earcuff-6", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 6", archivo: "zarcillos-earcuff-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-6.jpg" },
+  { id: "zarcillos-earcuff-7", categoria: "Zarcillos", precio: "", subgrupo: "Earcuff", referencia: "Ref. 7", archivo: "zarcillos-earcuff-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-7.jpg" },
+
+  // --- ZARCILLOS ($3.5) ---
+  { id: "zarcillos-3-5-1", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "zarcillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-1.jpg" },
+  { id: "zarcillos-3-5-2", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 2", archivo: "zarcillos-3-5-2.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-2.jpg" },
+  { id: "zarcillos-3-5-3", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 3", archivo: "zarcillos-3-5-3.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-3.jpg" },
+  { id: "zarcillos-3-5-4", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 4", archivo: "zarcillos-3-5-4.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-4.jpg" },
+  { id: "zarcillos-3-5-5", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 5", archivo: "zarcillos-3-5-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-5.jpeg" },
+  { id: "zarcillos-3-5-6", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 6", archivo: "zarcillos-3-5-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-6.jpeg" },
+  { id: "zarcillos-3-5-7", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 7", archivo: "zarcillos-3-5-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-7.jpeg" },
+  { id: "zarcillos-3-5-8", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 8", archivo: "zarcillos-3-5-8.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-8.jpeg" },
+  { id: "zarcillos-3-5-9", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 9", archivo: "zarcillos-3-5-9.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-9.jpeg" },
+  { id: "zarcillos-3-5-10", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 10", archivo: "zarcillos-3-5-10.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-10.jpeg" },
+  { id: "zarcillos-3-5-11", categoria: "Zarcillos", precio: "3,5", subgrupo: "", referencia: "Ref. 11", archivo: "zarcillos-3-5-11.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-3-5-11.jpeg" },
+
+  // --- ZARCILLOS ($6) ---
+  { id: "zarcillos-6-1", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 1", archivo: "zarcillos-6-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-1.jpg" },
+  { id: "zarcillos-6-2", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 2", archivo: "zarcillos-6-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-2.jpeg" },
+  { id: "zarcillos-6-3", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 3", archivo: "zarcillos-6-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-3.jpeg" },
+  { id: "zarcillos-6-4", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 4", archivo: "zarcillos-6-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-4.jpeg" },
+  { id: "zarcillos-6-5", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 5", archivo: "zarcillos-6-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-5.jpeg" },
+  { id: "zarcillos-6-6", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 6", archivo: "zarcillos-6-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-6.jpeg" },
+  { id: "zarcillos-6-7", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 7", archivo: "zarcillos-6-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-7.jpeg" },
+  { id: "zarcillos-6-8", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 8", archivo: "zarcillos-6-8.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-8.jpeg" },
+  { id: "zarcillos-6-9", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 9", archivo: "zarcillos-6-9.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-9.jpeg" },
+
+  // --- ZARCILLOS ($7) ---
+  { id: "zarcillos-7-1", categoria: "Zarcillos", precio: "7", subgrupo: "", referencia: "Ref. 1", archivo: "zarcillos-7-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-7-1.jpeg" },
+  { id: "zarcillos-7-2", categoria: "Zarcillos", precio: "7", subgrupo: "", referencia: "Ref. 2", archivo: "zarcillos-7-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-7-2.jpeg" },
+  { id: "zarcillos-7-3", categoria: "Zarcillos", precio: "7", subgrupo: "", referencia: "Ref. 3", archivo: "zarcillos-7-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-7-3.jpeg" },
+  { id: "zarcillos-7-4", categoria: "Zarcillos", precio: "7", subgrupo: "", referencia: "Ref. 4", archivo: "zarcillos-7-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-7-4.jpeg" },
+  { id: "zarcillos-7-5", categoria: "Zarcillos", precio: "7", subgrupo: "", referencia: "Ref. 5", archivo: "zarcillos-7-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-7-5.jpeg" },
+  { id: "zarcillos-7-6", categoria: "Zarcillos", precio: "7", subgrupo: "", referencia: "Ref. 6", archivo: "zarcillos-7-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-7-6.jpeg" },
+
+  // --- ZARCILLOS ($8) ---
+  { id: "zarcillos-8-1", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 1", archivo: "zarcillos-8-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-1.jpg" },
+  { id: "zarcillos-8-2", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 2", archivo: "zarcillos-8-2.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-2.jpg" },
+  { id: "zarcillos-8-3", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 3", archivo: "zarcillos-8-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-3.jpeg" },
+  { id: "zarcillos-8-4", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 4", archivo: "zarcillos-8-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-4.jpeg" },
+  { id: "zarcillos-8-5", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 5", archivo: "zarcillos-8-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-5.jpeg" },
+  { id: "zarcillos-8-6", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 6", archivo: "zarcillos-8-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-6.jpeg" },
+  { id: "zarcillos-8-7", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 7", archivo: "zarcillos-8-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-7.jpeg" },
+  { id: "zarcillos-8-8", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 8", archivo: "zarcillos-8-8.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-8.jpeg" },
+  { id: "zarcillos-8-9", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 9", archivo: "zarcillos-8-9.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-9.jpeg" }
 ];
 
 // Metadatos decorativos y de presentación para cada categoría detectada en el inventario
