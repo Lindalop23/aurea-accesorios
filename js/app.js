@@ -95,7 +95,7 @@ function initLocalStorageCart() {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed)) {
-        const validIds = new Set(productos.map(p => p.id));
+        const validIds = new Set(obtenerTodasLasPiezas().map(p => p.id));
         const cleanedCart = parsed.filter(item => item && validIds.has(item.id));
         AppState.cart = cleanedCart;
         if (cleanedCart.length !== parsed.length) {
@@ -170,7 +170,7 @@ function getProductFallbackImage(categoria) {
 }
 
 function addToCart(productId, quantity = 1) {
-  const product = productos.find(p => p.id === productId);
+  const product = obtenerTodasLasPiezas().find(p => p.id === productId);
   if (!product) return;
 
   const displayName = getProductDisplayName(product);
@@ -406,7 +406,7 @@ function finalizeOrderToWhatsApp() {
   AppState.cart.forEach((item, index) => {
     const variantLabel = getProductVariantLabel(item);
     const itemLabel = variantLabel ? `${item.nombre} (${variantLabel})` : item.nombre;
-    const catalogItem = productos.find(p => p.id === item.id);
+    const catalogItem = obtenerTodasLasPiezas().find(p => p.id === item.id);
     const codigoLote = String(item.codigo_lote || (catalogItem && catalogItem.codigo_lote) || '').trim();
     const loteSuffix = codigoLote ? ` | Lote: ${codigoLote}` : '';
     const unitPriceStr = item.precio > 0
@@ -495,7 +495,7 @@ function renderCollectionsGrid() {
 
   let html = '';
   COLECCIONES_DATA.forEach(col => {
-    const count = productos.filter(p => p.coleccion && p.coleccion.toLowerCase().includes(col.tag.toLowerCase())).length;
+    const count = obtenerTodasLasPiezas().filter(p => p.coleccion && p.coleccion.toLowerCase().includes(col.tag.toLowerCase())).length;
     html += `
       <div 
         onclick="filterByCollection('${col.tag}', '${col.nombre}')"
@@ -586,7 +586,8 @@ function renderProductsCatalog() {
   if (!container) return;
 
   // Filtrado de productos según categoría, tag de colección o término de búsqueda
-  let filtered = productos.filter(product => {
+  const sourceList = AppState.activeTag ? obtenerTodasLasPiezas() : productos;
+  let filtered = sourceList.filter(product => {
     // Filtro por colección (tag)
     if (AppState.activeTag) {
       if (!product.coleccion || !product.coleccion.toLowerCase().includes(AppState.activeTag.toLowerCase())) {
@@ -796,7 +797,7 @@ function renderProductCardHTML(p, displayRef) {
           alt="${displayName}${variantLabel ? ` - ${variantLabel}` : ''}" 
           loading="lazy"
           decoding="async"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          class="w-full h-full object-cover ${p.id === 'diciembre-1' ? 'object-bottom' : ''} transition-transform duration-700 group-hover:scale-105"
           onerror="this.onerror=null; this.src='${fallbackImg}'"
         />
         
@@ -912,7 +913,7 @@ function handleSearch(event) {
 // 12. CONSULTA DIRECTA DE PRODUCTO POR WHATSAPP
 // ==========================================
 function quickWhatsAppInquiry(productId) {
-  const product = productos.find(p => p.id === productId);
+  const product = obtenerTodasLasPiezas().find(p => p.id === productId);
   if (!product) return;
 
   const displayName = getProductDisplayName(product);

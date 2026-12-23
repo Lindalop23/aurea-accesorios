@@ -326,6 +326,41 @@ const COLECCIONES_DATA = [
   }
 ];
 
+// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 166 piezas base)
+const COLECCIONES_PIEZAS = [
+  {
+    id: "diciembre-1",
+    categoria: "Colección Diciembre",
+    precio: "",
+    subgrupo: "",
+    referencia: "Ref. 1",
+    archivo: "diciembre-1.jpg",
+    nombre: "Colección Diciembre",
+    coleccion: "diciembre",
+    codigo_lote: "",
+    imagen: "./assets/images/colecciones/diciembre-1.jpg"
+  },
+  {
+    id: "diciembre-2",
+    categoria: "Colección Diciembre",
+    precio: "",
+    subgrupo: "",
+    referencia: "Ref. 2",
+    archivo: "diciembre-2.jpg",
+    nombre: "Colección Diciembre",
+    coleccion: "diciembre",
+    codigo_lote: "",
+    imagen: "./assets/images/colecciones/diciembre-2.jpg"
+  }
+];
+
+// Helper: Devuelve todas las piezas (catálogo base + colecciones especiales) para carrito, WhatsApp y filtros de colección
+function obtenerTodasLasPiezas() {
+  return Array.isArray(COLECCIONES_PIEZAS) && COLECCIONES_PIEZAS.length > 0
+    ? productos.concat(COLECCIONES_PIEZAS)
+    : productos;
+}
+
 // Helper: Extraer lista única de categorías en orden alfabético (A-Z).
 // Mantiene siempre visibles las 9 categorías oficiales de CATEGORIAS_METADATA (grid 3x3).
 function obtenerCategoriasUnicas() {
