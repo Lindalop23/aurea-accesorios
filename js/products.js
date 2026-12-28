@@ -45,7 +45,7 @@ const CATALOGO_CONFIG = {
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-// Catálogo activo importado desde Áurea_Fotos_Entrada (161 piezas: 9 categorías completas)
+// Catálogo activo importado desde Áurea_Fotos_Entrada (153 piezas: 9 categorías completas)
 let productos = [
   // --- ANILLOS ($3.5) ---
   { id: "anillos-3-5-1", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "anillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-1.jpg" },
@@ -152,10 +152,8 @@ let productos = [
   { id: "pulseras-5-6", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 6", archivo: "pulseras-5-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-6.jpg" },
   { id: "pulseras-5-7", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 7", archivo: "pulseras-5-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-7.jpg" },
   { id: "pulseras-5-8", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 8", archivo: "pulseras-5-8.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-8.jpg" },
-  { id: "pulseras-5-9", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 9", archivo: "pulseras-5-9.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-9.jpg" },
   { id: "pulseras-5-10", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 10", archivo: "pulseras-5-10.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-10.jpg" },
   { id: "pulseras-5-11", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 11", archivo: "pulseras-5-11.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-11.jpg" },
-  { id: "pulseras-5-12", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 12", archivo: "pulseras-5-12.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-12.jpg" },
   { id: "pulseras-5-13", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 13", archivo: "pulseras-5-13.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-13.jpg" },
   { id: "pulseras-5-14", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 14", archivo: "pulseras-5-14.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-14.jpg" },
   { id: "pulseras-5-15", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 15", archivo: "pulseras-5-15.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-15.jpeg" },
@@ -165,7 +163,6 @@ let productos = [
   { id: "pulseras-5-19", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 19", archivo: "pulseras-5-19.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-19.jpeg" },
   { id: "pulseras-5-20", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 20", archivo: "pulseras-5-20.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-20.jpeg" },
   { id: "pulseras-5-21", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 21", archivo: "pulseras-5-21.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-21.jpeg" },
-  { id: "pulseras-5-22", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 22", archivo: "pulseras-5-22.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-22.jpeg" },
   { id: "pulseras-5-23", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 23", archivo: "pulseras-5-23.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-23.jpeg" },
   { id: "pulseras-5-24", categoria: "Pulseras", precio: "5", subgrupo: "", referencia: "Ref. 24", archivo: "pulseras-5-24.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-5-24.jpeg" },
 
@@ -179,11 +176,8 @@ let productos = [
   // --- PULSERAS ($8) ---
   { id: "pulseras-8-1", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 1", archivo: "pulseras-8-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-1.jpeg" },
   { id: "pulseras-8-2", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 2", archivo: "pulseras-8-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-2.jpeg" },
-  { id: "pulseras-8-3", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 3", archivo: "pulseras-8-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-3.jpeg" },
-  { id: "pulseras-8-4", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 4", archivo: "pulseras-8-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-4.jpeg" },
   { id: "pulseras-8-5", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 5", archivo: "pulseras-8-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-5.jpeg" },
   { id: "pulseras-8-6", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 6", archivo: "pulseras-8-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-6.jpeg" },
-  { id: "pulseras-8-7", categoria: "Pulseras", precio: "8", subgrupo: "", referencia: "Ref. 7", archivo: "pulseras-8-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/pulseras-8-7.jpeg" },
 
   // --- RELOJES ($10) ---
   { id: "relojes-10-1", categoria: "Relojes", precio: "10", subgrupo: "", referencia: "Ref. 1", archivo: "relojes-10-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/relojes-10-1.jpeg" },
@@ -206,9 +200,7 @@ let productos = [
   { id: "zarcillos-earcuff-1", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 1", archivo: "zarcillos-earcuff-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-1.jpeg" },
   { id: "zarcillos-earcuff-2", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 2", archivo: "zarcillos-earcuff-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-2.jpeg" },
   { id: "zarcillos-earcuff-3", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 3", archivo: "zarcillos-earcuff-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-3.jpeg" },
-  { id: "zarcillos-earcuff-4", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 4", archivo: "zarcillos-earcuff-4.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-4.jpg" },
   { id: "zarcillos-earcuff-5", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 5", archivo: "zarcillos-earcuff-5.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-5.jpg" },
-  { id: "zarcillos-earcuff-6", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 6", archivo: "zarcillos-earcuff-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-6.jpg" },
   { id: "zarcillos-earcuff-7", categoria: "Zarcillos", precio: "5", subgrupo: "Earcuff", referencia: "Ref. 7", archivo: "zarcillos-earcuff-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-earcuff-7.jpg" },
 
   // --- ZARCILLOS ($3.5) ---
@@ -321,7 +313,7 @@ const COLECCIONES_DATA = [
   }
 ];
 
-// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 161 piezas base)
+// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 153 piezas base)
 const COLECCIONES_PIEZAS = [
   {
     id: "diciembre-1",
