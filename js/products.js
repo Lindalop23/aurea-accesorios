@@ -45,7 +45,7 @@ const CATALOGO_CONFIG = {
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-// Catálogo activo importado desde Áurea_Fotos_Entrada (153 piezas: 9 categorías completas)
+// Catálogo activo importado desde Áurea_Fotos_Entrada (151 piezas: 9 categorías completas)
 let productos = [
   // --- ANILLOS ($3.5) ---
   { id: "anillos-3-5-1", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "anillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-1.jpg" },
@@ -220,7 +220,6 @@ let productos = [
   { id: "zarcillos-6-1", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 1", archivo: "zarcillos-6-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-1.jpg" },
   { id: "zarcillos-6-2", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 2", archivo: "zarcillos-6-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-2.jpeg" },
   { id: "zarcillos-6-3", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 3", archivo: "zarcillos-6-3.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-3.jpeg" },
-  { id: "zarcillos-6-4", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 4", archivo: "zarcillos-6-4.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-4.jpeg" },
   { id: "zarcillos-6-5", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 5", archivo: "zarcillos-6-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-5.jpeg" },
   { id: "zarcillos-6-6", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 6", archivo: "zarcillos-6-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-6.jpeg" },
   { id: "zarcillos-6-7", categoria: "Zarcillos", precio: "6", subgrupo: "", referencia: "Ref. 7", archivo: "zarcillos-6-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-6-7.jpeg" },
@@ -243,8 +242,7 @@ let productos = [
   { id: "zarcillos-8-5", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 5", archivo: "zarcillos-8-5.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-5.jpeg" },
   { id: "zarcillos-8-6", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 6", archivo: "zarcillos-8-6.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-6.jpeg" },
   { id: "zarcillos-8-7", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 7", archivo: "zarcillos-8-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-7.jpeg" },
-  { id: "zarcillos-8-8", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 8", archivo: "zarcillos-8-8.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-8.jpeg" },
-  { id: "zarcillos-8-9", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 9", archivo: "zarcillos-8-9.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-9.jpeg" }
+  { id: "zarcillos-8-8", categoria: "Zarcillos", precio: "8", subgrupo: "", referencia: "Ref. 8", archivo: "zarcillos-8-8.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/zarcillos-8-8.jpeg" }
 ];
 
 // Metadatos decorativos y de presentación para las 9 categorías oficiales (orden alfabético A-Z)
@@ -313,7 +311,7 @@ const COLECCIONES_DATA = [
   }
 ];
 
-// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 153 piezas base)
+// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 151 piezas base)
 const COLECCIONES_PIEZAS = [
   {
     id: "diciembre-1",
