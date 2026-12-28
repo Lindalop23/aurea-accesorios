@@ -45,7 +45,7 @@ const CATALOGO_CONFIG = {
   externalSourceUrl: "" // Ej: "./data/catalogo.json" o "./data/catalogo.csv"
 };
 
-// Catálogo activo importado desde Áurea_Fotos_Entrada (166 piezas: 9 categorías completas)
+// Catálogo activo importado desde Áurea_Fotos_Entrada (161 piezas: 9 categorías completas)
 let productos = [
   // --- ANILLOS ($3.5) ---
   { id: "anillos-3-5-1", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 1", archivo: "anillos-3-5-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-1.jpg" },
@@ -53,7 +53,6 @@ let productos = [
   { id: "anillos-3-5-3", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 3", archivo: "anillos-3-5-3.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-3.jpg" },
   { id: "anillos-3-5-4", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 4", archivo: "anillos-3-5-4.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-4.jpg" },
   { id: "anillos-3-5-5", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 5", archivo: "anillos-3-5-5.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-5.jpg" },
-  { id: "anillos-3-5-6", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 6", archivo: "anillos-3-5-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-6.jpg" },
   { id: "anillos-3-5-7", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 7", archivo: "anillos-3-5-7.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-7.jpg" },
   { id: "anillos-3-5-8", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 8", archivo: "anillos-3-5-8.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-8.jpg" },
   { id: "anillos-3-5-9", categoria: "Anillos", precio: "3,5", subgrupo: "", referencia: "Ref. 9", archivo: "anillos-3-5-9.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/anillos-3-5-9.jpg" },
@@ -95,8 +94,6 @@ let productos = [
   { id: "cadenas-7-6", categoria: "Cadenas", precio: "7", subgrupo: "", referencia: "Ref. 6", archivo: "cadenas-7-6.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-7-6.jpg" },
   { id: "cadenas-7-7", categoria: "Cadenas", precio: "7", subgrupo: "", referencia: "Ref. 7", archivo: "cadenas-7-7.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-7-7.jpeg" },
   { id: "cadenas-7-8", categoria: "Cadenas", precio: "7", subgrupo: "", referencia: "Ref. 8", archivo: "cadenas-7-8.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-7-8.jpeg" },
-  { id: "cadenas-7-9", categoria: "Cadenas", precio: "7", subgrupo: "", referencia: "Ref. 9", archivo: "cadenas-7-9.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-7-9.jpeg" },
-  { id: "cadenas-7-10", categoria: "Cadenas", precio: "7", subgrupo: "", referencia: "Ref. 10", archivo: "cadenas-7-10.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-7-10.jpeg" },
 
   // --- CADENAS ($8) ---
   { id: "cadenas-8-1", categoria: "Cadenas", precio: "8", subgrupo: "", referencia: "Ref. 1", archivo: "cadenas-8-1.jpg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-1.jpg" },
@@ -115,12 +112,10 @@ let productos = [
   { id: "cadenas-8-5-11", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 11", archivo: "cadenas-8-5-11.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-11.jpeg" },
   { id: "cadenas-8-5-12", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 12", archivo: "cadenas-8-5-12.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-12.jpeg" },
   { id: "cadenas-8-5-13", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 13", archivo: "cadenas-8-5-13.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-13.jpeg" },
-  { id: "cadenas-8-5-14", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 14", archivo: "cadenas-8-5-14.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-14.jpeg" },
   { id: "cadenas-8-5-15", categoria: "Cadenas", precio: "8,5", subgrupo: "", referencia: "Ref. 15", archivo: "cadenas-8-5-15.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-8-5-15.jpeg" },
 
   // --- CADENAS - ROSARIOS ($15) ---
   { id: "cadenas-rosarios-1", categoria: "Cadenas", precio: "15", subgrupo: "Rosarios", referencia: "Ref. 1", archivo: "cadenas-rosarios-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-1.jpeg" },
-  { id: "cadenas-rosarios-2", categoria: "Cadenas", precio: "15", subgrupo: "Rosarios", referencia: "Ref. 2", archivo: "cadenas-rosarios-2.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/cadenas-rosarios-2.jpeg" },
 
   // --- LENTES ($10) ---
   { id: "lentes-10-1", categoria: "Lentes", precio: "10", subgrupo: "", referencia: "Ref. 1", archivo: "lentes-10-1.jpeg", nombre: "", coleccion: "", codigo_lote: "", imagen: "./assets/images/catalogo/lentes-10-1.jpeg" },
@@ -326,7 +321,7 @@ const COLECCIONES_DATA = [
   }
 ];
 
-// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 166 piezas base)
+// Piezas exclusivas de Colección Diciembre (NO crean una nueva categoría ni alteran el conteo de las 161 piezas base)
 const COLECCIONES_PIEZAS = [
   {
     id: "diciembre-1",
